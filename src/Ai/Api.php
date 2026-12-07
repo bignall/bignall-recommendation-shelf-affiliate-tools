@@ -2,12 +2,12 @@
 /**
  * Calls Anthropic's Messages API with the plugin's key, over WordPress's HTTP API.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Ai;
+namespace PickShelfAffiliateTools\Ai;
 
 final class Api {
 
@@ -34,8 +34,9 @@ final class Api {
 		 *
 		 * @param string|null $url Default null.
 		 */
-		$base = apply_filters_deprecated( 'wtbp_ai_base_url', array( null ), '0.4.0', 'where_to_buy_affiliate_tools_ai_base_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
-		$base = (string) apply_filters( 'where_to_buy_affiliate_tools_ai_base_url', $base );
+		$base = apply_filters_deprecated( 'wtbp_ai_base_url', array( null ), '0.4.0', 'pickshelf_affiliate_tools_ai_base_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+		$base = apply_filters_deprecated( 'where_to_buy_affiliate_tools_ai_base_url', array( $base ), '0.8.0', 'pickshelf_affiliate_tools_ai_base_url' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Name before PickShelf, kept working for existing code.
+		$base = (string) apply_filters( 'pickshelf_affiliate_tools_ai_base_url', $base );
 		$url  = rtrim( '' !== $base ? $base : self::BASE_URL, '/' ) . '/v1/messages';
 
 		$headers = array(
@@ -54,7 +55,7 @@ final class Api {
 			 *
 			 * @param int $timeout Default 180.
 			 */
-			'timeout'     => (int) apply_filters( 'where_to_buy_affiliate_tools_ai_timeout', apply_filters_deprecated( 'wtbp_ai_timeout', array( 180 ), '0.4.0', 'where_to_buy_affiliate_tools_ai_timeout' ) ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
+			'timeout'     => (int) apply_filters( 'pickshelf_affiliate_tools_ai_timeout', apply_filters_deprecated( 'where_to_buy_affiliate_tools_ai_timeout', array( apply_filters_deprecated( 'wtbp_ai_timeout', array( 180 ), '0.4.0', 'pickshelf_affiliate_tools_ai_timeout' ) ), '0.8.0', 'pickshelf_affiliate_tools_ai_timeout' ) ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Old name, kept working for existing code.
 			'redirection' => 0,
 			'httpversion' => '1.1',
 			'headers'     => $headers,

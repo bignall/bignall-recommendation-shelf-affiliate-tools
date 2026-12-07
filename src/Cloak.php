@@ -3,12 +3,12 @@
  * Everything Pro asks of Offer Link Cloaker, in one place, so a change on the cloaker's
  * side only needs fixing here.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
 use AffLinkCloaker\App as CloakerApp;
 use AffLinkCloaker\Importer;
@@ -55,17 +55,17 @@ final class Cloak {
 	public static function problem( int $link_id ): string {
 		$post = get_post( $link_id );
 		if ( ! $post || Links::POST_TYPE !== $post->post_type ) {
-			return __( 'The cloaked link was deleted.', 'where-to-buy-affiliate-tools' );
+			return __( 'The cloaked link was deleted.', 'pickshelf-affiliate-tools' );
 		}
 		if ( 'publish' !== $post->post_status ) {
-			return __( 'The cloaked link isn’t published.', 'where-to-buy-affiliate-tools' );
+			return __( 'The cloaked link isn’t published.', 'pickshelf-affiliate-tools' );
 		}
 		if ( Links::isDead( $link_id ) ) {
 			$status = Links::meta( $link_id, 'request_status' );
 			return '' !== $status && 'ACTIVE' !== $status
 				/* translators: %s: affiliate status such as PAUSED or BANNED */
-				? sprintf( __( 'The network says your status for this offer is %s, so it no longer pays.', 'where-to-buy-affiliate-tools' ), $status )
-				: __( 'The offer has ended.', 'where-to-buy-affiliate-tools' );
+				? sprintf( __( 'The network says your status for this offer is %s, so it no longer pays.', 'pickshelf-affiliate-tools' ), $status )
+				: __( 'The offer has ended.', 'pickshelf-affiliate-tools' );
 		}
 		return '';
 	}

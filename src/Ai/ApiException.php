@@ -2,12 +2,12 @@
 /**
  * A failed call to the Anthropic API.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Ai;
+namespace PickShelfAffiliateTools\Ai;
 
 final class ApiException extends \RuntimeException {
 

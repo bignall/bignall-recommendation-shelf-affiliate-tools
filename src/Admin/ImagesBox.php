@@ -3,16 +3,16 @@
  * The "Images" box on the item editor: add any number of images from the Media Library, drag
  * them into order, and tick the roles each one has. The Primary choice sets the featured image.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Admin;
+namespace PickShelfAffiliateTools\Admin;
 
-use WhereToBuy\Items;
-use WhereToBuyPro\App;
-use WhereToBuyPro\ImageRoles;
+use PickShelf\Items;
+use PickShelfAffiliateTools\App;
+use PickShelfAffiliateTools\ImageRoles;
 
 final class ImagesBox {
 
@@ -27,7 +27,7 @@ final class ImagesBox {
 	}
 
 	public static function addBox(): void {
-		add_meta_box( 'wtbp-images', __( 'Images', 'where-to-buy-affiliate-tools' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'default' );
+		add_meta_box( 'wtbp-images', __( 'Images', 'pickshelf-affiliate-tools' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'default' );
 	}
 
 	public static function assets( string $hook ): void {
@@ -56,17 +56,17 @@ final class ImagesBox {
 				'roles'  => $roles,
 				'images' => $images,
 				'text'   => array(
-					'add'         => __( 'Add images', 'where-to-buy-affiliate-tools' ),
-					'frameTitle'  => __( 'Add images to this item', 'where-to-buy-affiliate-tools' ),
-					'remove'      => __( 'Remove', 'where-to-buy-affiliate-tools' ),
-					'removeLabel' => __( 'Remove this image from the item', 'where-to-buy-affiliate-tools' ),
-					'rolesLabel'  => __( 'Roles', 'where-to-buy-affiliate-tools' ),
-					'empty'       => __( 'No images yet. Add images, then tick the roles each one is for.', 'where-to-buy-affiliate-tools' ),
-					'unknown'     => __( 'size unknown', 'where-to-buy-affiliate-tools' ),
+					'add'         => __( 'Add images', 'pickshelf-affiliate-tools' ),
+					'frameTitle'  => __( 'Add images to this item', 'pickshelf-affiliate-tools' ),
+					'remove'      => __( 'Remove', 'pickshelf-affiliate-tools' ),
+					'removeLabel' => __( 'Remove this image from the item', 'pickshelf-affiliate-tools' ),
+					'rolesLabel'  => __( 'Roles', 'pickshelf-affiliate-tools' ),
+					'empty'       => __( 'No images yet. Add images, then tick the roles each one is for.', 'pickshelf-affiliate-tools' ),
+					'unknown'     => __( 'size unknown', 'pickshelf-affiliate-tools' ),
 					/* translators: %s: the size a role needs, e.g. "Exactly 512 × 512" */
-					'needs'       => __( 'Needs: %s', 'where-to-buy-affiliate-tools' ),
-					'noFit'       => __( 'This image doesn’t fit this role’s size any more. Save to take the role off, or change the role’s size in settings.', 'where-to-buy-affiliate-tools' ),
-					'drag'        => __( 'Drag to change the order', 'where-to-buy-affiliate-tools' ),
+					'needs'       => __( 'Needs: %s', 'pickshelf-affiliate-tools' ),
+					'noFit'       => __( 'This image doesn’t fit this role’s size any more. Save to take the role off, or change the role’s size in settings.', 'pickshelf-affiliate-tools' ),
+					'drag'        => __( 'Drag to change the order', 'pickshelf-affiliate-tools' ),
 				),
 			)
 		);
@@ -91,14 +91,14 @@ final class ImagesBox {
 		?>
 		<div class="wtbp-images" data-primary="<?php echo esc_attr( (string) (int) get_post_thumbnail_id( $post ) ); ?>">
 			<?php // Filled in by images-box.js. Without it nothing is sent, so saving changes nothing. ?>
-			<noscript><p><?php esc_html_e( 'The Images box needs JavaScript.', 'where-to-buy-affiliate-tools' ); ?></p></noscript>
+			<noscript><p><?php esc_html_e( 'The Images box needs JavaScript.', 'pickshelf-affiliate-tools' ); ?></p></noscript>
 		</div>
 		<p class="description">
 			<?php
 			printf(
 				/* translators: %s: link to the Image roles settings */
-				esc_html__( 'Primary is the item’s featured image. Add or change roles in %s.', 'where-to-buy-affiliate-tools' ),
-				'<a href="' . esc_url( SettingsPage::url() . '#image-roles' ) . '">' . esc_html__( 'Image roles settings', 'where-to-buy-affiliate-tools' ) . '</a>'
+				esc_html__( 'Primary is the item’s featured image. Add or change roles in %s.', 'pickshelf-affiliate-tools' ),
+				'<a href="' . esc_url( SettingsPage::url() . '#image-roles' ) . '">' . esc_html__( 'Image roles settings', 'pickshelf-affiliate-tools' ) . '</a>'
 			);
 			?>
 		</p>

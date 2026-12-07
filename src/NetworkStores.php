@@ -4,14 +4,14 @@
  * Buy's store list the first time they're needed, and left alone after that (you can rename,
  * reorder, switch off or give them a logo in Store Settings).
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
-use WhereToBuy\Stores;
+use PickShelf\Stores;
 
 final class NetworkStores {
 

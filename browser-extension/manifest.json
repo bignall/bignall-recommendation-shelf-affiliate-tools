@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
-	"name": "Where to Buy",
-	"version": "0.2.0",
-	"description": "Take a product's title, description and images from any page and add it to your Where to Buy WordPress site, or update an item you already have.",
+	"name": "PickShelf",
+	"version": "0.3.0",
+	"description": "Take a product's title, description and images from any page and add it to your PickShelf WordPress site, or update an item you already have.",
 	"permissions": [
 		"activeTab",
 		"scripting",
@@ -17,7 +17,7 @@
 		"service_worker": "background.js"
 	},
 	"action": {
-		"default_title": "Where to Buy"
+		"default_title": "PickShelf"
 	},
 	"side_panel": {
 		"default_path": "panel.html"

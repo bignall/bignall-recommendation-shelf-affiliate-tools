@@ -2,12 +2,12 @@
 /**
  * Pro settings (option wtbp_settings).
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
 final class Settings {
 

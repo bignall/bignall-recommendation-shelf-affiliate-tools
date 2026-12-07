@@ -3,12 +3,12 @@
  * Bulk "Write with AI": the chosen items wait in a queue and are written one at a time in the
  * background (WP-Cron), so a slow page never times out an admin screen.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Ai;
+namespace PickShelfAffiliateTools\Ai;
 
 final class Queue {
 
@@ -86,7 +86,7 @@ final class Queue {
 				++$status['failed'];
 				$status['error'] = $result->get_error_message();
 				// A bad key or no key fails every item: stop instead of burning through the queue.
-				if ( in_array( $result->get_error_code(), array( 'wtb_ai_auth', 'wtb_ai_no_key' ), true ) ) {
+				if ( in_array( $result->get_error_code(), array( 'wtbp_ai_auth', 'wtbp_ai_no_key' ), true ) ) {
 					$status['failed'] += count( $queue );
 					$queue             = array();
 					update_option( self::OPTION, $queue, false );

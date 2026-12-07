@@ -2,14 +2,14 @@
 /**
  * Starts the add-on once WP Foundation says it's ready.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
-use WhereToBuyPro\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Plugin;
 
 final class App {
 
@@ -42,13 +42,13 @@ final class App {
 
 	public static function plugin(): Plugin {
 		if ( null === self::$plugin ) {
-			throw new \LogicException( 'Where to Buy Affiliate Tools is not ready yet.' );
+			throw new \LogicException( 'PickShelf Affiliate Tools is not ready yet.' );
 		}
 		return self::$plugin;
 	}
 
 	public static function url( string $path = '' ): string {
-		return plugins_url( $path, WHERE_TO_BUY_AFFILIATE_TOOLS_FILE );
+		return plugins_url( $path, PICKSHELF_AFFILIATE_TOOLS_FILE );
 	}
 
 	public static function version(): string {

@@ -1,6 +1,6 @@
 /* Where to Buy Affiliate Tools: "Write with AI" in the item editor. Nothing is saved here; you save the item. */
 ( function () {
-	var cfg = window.wtbAi || {};
+	var cfg = window.wtbpAi || {};
 	var t = cfg.text || {};
 	var ns = '/' + ( cfg.ns || 'wtbp/v1' );
 
@@ -97,13 +97,13 @@
 				skipped = ! setField( document.getElementById( 'wtb-social-long' ), r.social_long, replace ) || skipped;
 				setField( document.getElementById( 'wtb-social-tags' ), ( r.hashtags || [] ).join( ' ' ), replace );
 				// You're looking at it: tick Reviewed so saving puts it in the rotation (untick to hold it back).
-				var reviewed = document.querySelector( 'input[name="wtb_social[reviewed]"]' );
+				var reviewed = document.querySelector( 'input[name="pickshelf_social[reviewed]"]' );
 				if ( reviewed ) {
 					reviewed.checked = true;
 				}
 			}
-			hidden( 'wtb_social[ai_at]', '1' );
-			hidden( 'wtb_social[ai_source]', r.read_page ? 'page' : 'item' );
+			hidden( 'pickshelf_social[ai_at]', '1' );
+			hidden( 'pickshelf_social[ai_source]', r.read_page ? 'page' : 'item' );
 
 			var msg = t.done + ' ' + ( r.read_page ? t.readPage : t.fromItem );
 			if ( skipped && ! replace ) {

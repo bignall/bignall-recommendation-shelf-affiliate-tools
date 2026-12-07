@@ -7,14 +7,14 @@
  * when empty, social posts only when they aren't reviewed yet, and they're marked "Needs review".
  * A product image is set only when the item has no photo, and never from Amazon.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Ai;
+namespace PickShelfAffiliateTools\Ai;
 
-use WhereToBuy\Social;
+use PickShelf\Social;
 
 final class Apply {
 
@@ -76,7 +76,7 @@ final class Apply {
 	 */
 	public static function setImage( int $item_id, string $url ): int|\WP_Error {
 		if ( Writer::isAmazon( $url ) || ! str_starts_with( $url, 'https://' ) ) {
-			return new \WP_Error( 'wtb_ai_image', __( 'That image can’t be used.', 'where-to-buy-affiliate-tools' ) );
+			return new \WP_Error( 'wtbp_ai_image', __( 'That image can’t be used.', 'pickshelf-affiliate-tools' ) );
 		}
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';

@@ -1,10 +1,10 @@
 <?php
 /**
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 use PHPUnit\Framework\TestCase;
-use WhereToBuyPro\Extractor;
+use PickShelfAffiliateTools\Extractor;
 
 final class ExtractorTest extends TestCase {
 

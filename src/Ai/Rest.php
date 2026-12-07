@@ -3,14 +3,14 @@
  * REST routes for the item editor: write with AI (returns text, saves nothing) and use the
  * suggested product image as the item's photo.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Ai;
+namespace PickShelfAffiliateTools\Ai;
 
-use WhereToBuy\Items;
+use PickShelf\Items;
 
 final class Rest {
 

@@ -4,7 +4,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SLUG="where-to-buy-affiliate-tools"
+SLUG="pickshelf-affiliate-tools"
 OUT="$(cd "${1:-$ROOT}" && pwd)"; [ -z "${1:-}" ] && OUT="$ROOT/dist"
 VERSION="$(sed -n 's/^ \* Version: *//p' "$ROOT/$SLUG.php" | tr -d '[:space:]')"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT

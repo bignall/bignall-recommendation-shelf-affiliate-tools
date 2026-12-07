@@ -2,24 +2,24 @@
 /**
  * Plugin definition: lifecycle handled by WP Foundation.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
-use WhereToBuyPro\Admin\ImportPage;
-use WhereToBuyPro\Admin\SettingsPage;
-use WhereToBuyPro\Vendor\Bignall\WPFoundation\Plugin;
-use WhereToBuyPro\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
-use WhereToBuyPro\Vendor\Bignall\WPFoundation\Support\Support;
+use PickShelfAffiliateTools\Admin\ImportPage;
+use PickShelfAffiliateTools\Admin\SettingsPage;
+use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
+use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Support\Support;
 
 final class Bootstrap {
 
 	public const PREFIX       = 'wtbp';
-	public const CORE         = 'where-to-buy/where-to-buy.php';
-	public const CORE_VERSION = '0.14.0';
+	public const CORE         = 'pickshelf/pickshelf.php';
+	public const CORE_VERSION = '0.15.0';
 
 	public const SUPPORT_URL  = 'https://rbcreativesolutions.net/support/';
 	public const PRIVACY_URL  = 'https://rbcreativesolutions.net/privacy-policy/';
@@ -36,14 +36,14 @@ final class Bootstrap {
 			->registration(
 				new RemoteRegistrationHandler( self::REGISTER_URL ),
 				perks: array(
-					__( 'Priority email support', 'where-to-buy-affiliate-tools' ),
-					__( 'Early access to new versions', 'where-to-buy-affiliate-tools' ),
-					__( 'Setup tips for Where to Buy Affiliate Tools', 'where-to-buy-affiliate-tools' ),
+					__( 'Priority email support', 'pickshelf-affiliate-tools' ),
+					__( 'Early access to new versions', 'pickshelf-affiliate-tools' ),
+					__( 'Setup tips for PickShelf Affiliate Tools', 'pickshelf-affiliate-tools' ),
 				),
 				privacyUrl: self::PRIVACY_URL,
 				confirmByEmail: true
 			)
-			->screens( 'wtb_item_page_' . ImportPage::SLUG, 'wtb_item_page_' . SettingsPage::SLUG )
+			->screens( 'pickshelf_item_page_' . ImportPage::SLUG, 'pickshelf_item_page_' . SettingsPage::SLUG )
 			// Not on WordPress.org yet, so no review link in the footer.
 			->reviewUrl( '' );
 	}
@@ -54,7 +54,7 @@ final class Bootstrap {
 				php: '8.1',
 				wp: '6.5',
 				plugins: array(
-					self::CORE => 'Where to Buy',
+					self::CORE => 'PickShelf',
 				)
 			)
 			->requirement( array( self::class, 'coreVersion' ) )
@@ -74,6 +74,7 @@ final class Bootstrap {
 				)
 			)
 			->cron( DeadLinks::HOOK, 'weekly' )
+			->migration( '0.8.0', array( Migrations::class, 'pickShelfNames' ) )
 			->deleteDataOnUninstall( true )
 			->onReady( static fn ( Plugin $plugin ) => App::boot( $plugin ) )
 			// On init, so its translated text isn't loaded too early.
@@ -93,19 +94,19 @@ final class Bootstrap {
 			return null;
 		}
 		/* translators: %s: plugin name */
-		return sprintf( __( 'The plugin "%s" must be installed and active.', 'where-to-buy-affiliate-tools' ), 'Offer Link Cloaker' );
+		return sprintf( __( 'The plugin "%s" must be installed and active.', 'pickshelf-affiliate-tools' ), 'Offer Link Cloaker' );
 	}
 
-	/** Where to Buy must be new enough to have the item editor and Social posts hooks Pro uses. */
+	/** PickShelf must be new enough to have the item editor and Social posts hooks Pro uses. */
 	public static function coreVersion(): ?string {
-		if ( ! defined( 'WTB_FILE' ) ) {
+		if ( ! defined( 'PICKSHELF_FILE' ) ) {
 			return null; // Not active: the plugin requirement reports that.
 		}
-		$version = (string) get_file_data( WTB_FILE, array( 'Version' => 'Version' ) )['Version'];
+		$version = (string) get_file_data( PICKSHELF_FILE, array( 'Version' => 'Version' ) )['Version'];
 		if ( version_compare( $version, self::CORE_VERSION, '>=' ) ) {
 			return null;
 		}
 		/* translators: 1: required version, 2: installed version */
-		return sprintf( __( 'Where to Buy Affiliate Tools needs Where to Buy %1$s or newer (you have %2$s).', 'where-to-buy-affiliate-tools' ), self::CORE_VERSION, $version );
+		return sprintf( __( 'PickShelf Affiliate Tools needs PickShelf %1$s or newer (you have %2$s).', 'pickshelf-affiliate-tools' ), self::CORE_VERSION, $version );
 	}
 }

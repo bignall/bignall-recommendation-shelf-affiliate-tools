@@ -1,19 +1,19 @@
 <?php
 /**
- * Turns affiliate offers into Where to Buy items: one item per offer, sold through the
+ * Turns affiliate offers into PickShelf items: one item per offer, sold through the
  * network's store (WarriorPlus or JVZoo) with the offer's cloaked link.
  *
  * Running it again for the same offer finds the item made last time instead of making another.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
 use AffLinkCloaker\Sources\Offer;
-use WhereToBuy\Items;
+use PickShelf\Items;
 use WP_Error;
 
 final class OfferImport {
@@ -44,7 +44,7 @@ final class OfferImport {
 
 		$store_id = NetworkStores::ensure( $offer->source );
 		if ( '' === $store_id ) {
-			return $fail( new WP_Error( 'wtbp_network', __( 'This link isn’t from WarriorPlus or JVZoo.', 'where-to-buy-affiliate-tools' ) ) );
+			return $fail( new WP_Error( 'wtbp_network', __( 'This link isn’t from WarriorPlus or JVZoo.', 'pickshelf-affiliate-tools' ) ) );
 		}
 
 		$link_id = Cloak::linkForOffer( $offer );
@@ -61,7 +61,7 @@ final class OfferImport {
 			wp_slash(
 				array(
 					'post_type'   => Items::POST_TYPE,
-					'post_title'  => '' !== $offer->name ? $offer->name : __( 'Untitled offer', 'where-to-buy-affiliate-tools' ),
+					'post_title'  => '' !== $offer->name ? $offer->name : __( 'Untitled offer', 'pickshelf-affiliate-tools' ),
 					'post_status' => $status,
 				)
 			),

@@ -1,7 +1,7 @@
 <?php
 /**
  * Image roles: an item can have any number of images, and each image can be given one or more
- * roles (Primary, Banner, Icon…). Roles are set up under Where to Buy → Affiliate Tools and can
+ * roles (Primary, Banner, Icon…). Roles are set up under PickShelf → Affiliate Tools and can
  * require an image size, exactly or at least. Primary always exists and is the item's featured
  * image; a role can hold several images (Primary holds one).
  *
@@ -9,12 +9,12 @@
  * a list of { id, roles }, in the order they were arranged. Primary isn't stored there: it is
  * read from the featured image, so the two can never disagree.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
 final class ImageRoles {
 
@@ -67,7 +67,7 @@ final class ImageRoles {
 	 */
 	public static function all(): array {
 		$roles = self::sanitize( get_option( self::OPTION, self::defaults() ) );
-		$roles[0]['name'] = __( 'Primary', 'where-to-buy-affiliate-tools' );
+		$roles[0]['name'] = __( 'Primary', 'pickshelf-affiliate-tools' );
 		return $roles;
 	}
 
@@ -152,13 +152,13 @@ final class ImageRoles {
 	 * @param array{rule: string, width: int, height: int} $role Role.
 	 */
 	public static function sizeText( array $role ): string {
-		$w = $role['width'] > 0 ? (string) $role['width'] : __( 'any', 'where-to-buy-affiliate-tools' );
-		$h = $role['height'] > 0 ? (string) $role['height'] : __( 'any', 'where-to-buy-affiliate-tools' );
+		$w = $role['width'] > 0 ? (string) $role['width'] : __( 'any', 'pickshelf-affiliate-tools' );
+		$h = $role['height'] > 0 ? (string) $role['height'] : __( 'any', 'pickshelf-affiliate-tools' );
 		return match ( $role['rule'] ) {
 			/* translators: 1: width in pixels, 2: height in pixels */
-			self::EXACT => sprintf( __( 'Exactly %1$s × %2$s', 'where-to-buy-affiliate-tools' ), $w, $h ),
+			self::EXACT => sprintf( __( 'Exactly %1$s × %2$s', 'pickshelf-affiliate-tools' ), $w, $h ),
 			/* translators: 1: width in pixels or "any", 2: height in pixels or "any" */
-			self::MIN   => sprintf( __( 'At least %1$s × %2$s', 'where-to-buy-affiliate-tools' ), $w, $h ),
+			self::MIN   => sprintf( __( 'At least %1$s × %2$s', 'pickshelf-affiliate-tools' ), $w, $h ),
 			default     => '',
 		};
 	}
@@ -258,9 +258,9 @@ final class ImageRoles {
 	public static function problem( int $attachment_id, array $role, int $width, int $height ): string {
 		return sprintf(
 			/* translators: 1: image file name, 2: its width × height, 3: role name, 4: the size the role needs, e.g. "Exactly 512 × 512" */
-			__( '%1$s (%2$s) wasn’t given the %3$s role. Size needed: %4$s.', 'where-to-buy-affiliate-tools' ),
+			__( '%1$s (%2$s) wasn’t given the %3$s role. Size needed: %4$s.', 'pickshelf-affiliate-tools' ),
 			wp_basename( (string) get_attached_file( $attachment_id ) ),
-			$width > 0 ? $width . ' × ' . $height : __( 'size unknown', 'where-to-buy-affiliate-tools' ),
+			$width > 0 ? $width . ' × ' . $height : __( 'size unknown', 'pickshelf-affiliate-tools' ),
 			$role['name'],
 			self::sizeText( $role )
 		);
@@ -294,7 +294,7 @@ final class ImageRoles {
 	/** Read-only "wtbp_images" field on items in the REST API, for other tools to use. */
 	public static function restField(): void {
 		register_rest_field(
-			\WhereToBuy\Items::POST_TYPE,
+			\PickShelf\Items::POST_TYPE,
 			'wtbp_images',
 			array(
 				'get_callback' => static function ( array $item ): array {

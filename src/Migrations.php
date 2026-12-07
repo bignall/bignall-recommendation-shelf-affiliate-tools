@@ -2,17 +2,17 @@
 /**
  * Upgrade steps.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
 final class Migrations {
 
 	/**
-	 * Write with AI moved here from a preview in Where to Buy 0.12.0. Take over its settings
+	 * Write with AI moved here from a preview in PickShelf 0.12.0. Take over its settings
 	 * (including the API key) and clear what it left behind. Runs on load while the old option
 	 * exists, so it works for fresh installs and upgrades alike.
 	 */
@@ -35,5 +35,17 @@ final class Migrations {
 		}
 		wp_clear_scheduled_hook( 'wtb_ai_queue_run' );
 		Ai\Settings::store()->flush();
+	}
+
+	/**
+	 * 0.8.0, PickShelf Affiliate Tools: the item meta that still started with wtb_ moves to the
+	 * add-on's own wtbp_ prefix, as wordpress.org asks for prefixes of at least four letters.
+	 */
+	public static function pickShelfNames(): void {
+		global $wpdb;
+		foreach ( array( '_wtb_ai_at' => Ai\Meta::AI_AT, '_wtb_ai_source' => Ai\Meta::AI_SOURCE, '_wtb_read_page' => Ai\Meta::READ_PAGE ) as $old => $new ) {
+			$wpdb->update( $wpdb->postmeta, array( 'meta_key' => $new ), array( 'meta_key' => $old ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- a one-time rename.
+		}
+		wp_cache_flush();
 	}
 }

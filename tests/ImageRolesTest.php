@@ -1,10 +1,10 @@
 <?php
 /**
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 use PHPUnit\Framework\TestCase;
-use WhereToBuyPro\ImageRoles;
+use PickShelfAffiliateTools\ImageRoles;
 
 final class ImageRolesTest extends TestCase {
 

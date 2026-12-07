@@ -2,19 +2,19 @@
 /**
  * Click counts for each item and store, read from Offer Link Cloaker's click log.
  *
- * Where to Buy sends clicks through a cloaked link as /go/<link>/<item slug>/, so the cloaker
+ * PickShelf sends clicks through a cloaked link as /go/<link>/<item slug>/, so the cloaker
  * logs the item's slug as the sub-ID. Counting by link and sub-ID gives the clicks for one
  * store on one item, even when several items share a cloaked link.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro;
+namespace PickShelfAffiliateTools;
 
 use AffLinkCloaker\ClicksTable;
-use WhereToBuy\Items;
+use PickShelf\Items;
 
 final class Stats {
 

@@ -4,14 +4,14 @@
  *
  * The API key can live in wp-config.php instead: define( 'WTBP_ANTHROPIC_API_KEY', 'sk-ant-...' );
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Ai;
+namespace PickShelfAffiliateTools\Ai;
 
-use WhereToBuyPro\Vendor\Bignall\WPFoundation\Settings\Settings as Store;
+use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Settings\Settings as Store;
 
 final class Settings {
 

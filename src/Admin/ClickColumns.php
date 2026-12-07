@@ -1,17 +1,17 @@
 <?php
 /**
- * "Clicks (30 days)" on the Where to Buy items list, sortable by nothing but readable at a
+ * "Clicks (30 days)" on the PickShelf items list, sortable by nothing but readable at a
  * glance. Items with no cloaked links show a dash.
  *
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyPro\Admin;
+namespace PickShelfAffiliateTools\Admin;
 
-use WhereToBuy\Items;
-use WhereToBuyPro\Stats;
+use PickShelf\Items;
+use PickShelfAffiliateTools\Stats;
 
 final class ClickColumns {
 
@@ -25,12 +25,12 @@ final class ClickColumns {
 		$new = array();
 		foreach ( $cols as $key => $label ) {
 			$new[ $key ] = $label;
-			if ( 'wtb_stores' === $key ) {
-				$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'where-to-buy-affiliate-tools' );
+			if ( 'pickshelf_sources' === $key ) {
+				$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'pickshelf-affiliate-tools' );
 			}
 		}
 		if ( ! isset( $new['wtbp_clicks'] ) ) {
-			$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'where-to-buy-affiliate-tools' );
+			$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'pickshelf-affiliate-tools' );
 		}
 		return $new;
 	}
@@ -41,7 +41,7 @@ final class ClickColumns {
 		}
 		$total = Stats::itemTotal( $post_id );
 		if ( null === $total ) {
-			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'No cloaked links', 'where-to-buy-affiliate-tools' ) . '</span>';
+			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'No cloaked links', 'pickshelf-affiliate-tools' ) . '</span>';
 			return;
 		}
 		echo esc_html( number_format_i18n( $total ) );

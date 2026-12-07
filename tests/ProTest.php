@@ -1,12 +1,12 @@
 <?php
 /**
- * @package WhereToBuyPro
+ * @package PickShelfAffiliateTools
  */
 
 use PHPUnit\Framework\TestCase;
-use WhereToBuyPro\Admin\CloakField;
-use WhereToBuyPro\DeadLinks;
-use WhereToBuyPro\NetworkStores;
+use PickShelfAffiliateTools\Admin\CloakField;
+use PickShelfAffiliateTools\DeadLinks;
+use PickShelfAffiliateTools\NetworkStores;
 
 final class ProTest extends TestCase {
 
@@ -43,8 +43,8 @@ final class ProTest extends TestCase {
 		$this->assertSame( 1, substr_count( $body, 'AI Video Maker' ) );
 		$this->assertStringContainsString( '  - WarriorPlus: The offer has ended.', $body );
 		$this->assertStringContainsString( 'post.php?post=9&action=edit', $body );
-		$this->assertSame( '[Test Site] Where to Buy: 3 store links need attention', DeadLinks::subject( $problems ) );
-		$this->assertSame( '[Test Site] Where to Buy: 1 store link needs attention', DeadLinks::subject( array_slice( $problems, 0, 1 ) ) );
+		$this->assertSame( '[Test Site] PickShelf: 3 store links need attention', DeadLinks::subject( $problems ) );
+		$this->assertSame( '[Test Site] PickShelf: 1 store link needs attention', DeadLinks::subject( array_slice( $problems, 0, 1 ) ) );
 		$this->assertStringContainsString( 'all store links are working', DeadLinks::subject( array() ) );
 	}
 }

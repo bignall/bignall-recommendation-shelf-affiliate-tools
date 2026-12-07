@@ -1,16 +1,16 @@
-# Where to Buy – browser extension
+# PickShelf – browser extension
 
-Take a product's title, description and images from any web page and add it to your Where to Buy site as an item, with your affiliate link or one of your cloaked links. Needs Where to Buy Affiliate Tools 0.7.0 or newer on the site.
+Take a product's title, description and images from any web page and add it to your PickShelf site as an item, with your affiliate link or one of your cloaked links. Needs PickShelf Affiliate Tools 0.7.0 or newer on the site.
 
 ## Install
 
-1. Unzip `where-to-buy-extension-<version>.zip`.
+1. Unzip `pickshelf-extension-<version>.zip`.
 2. In Chrome (or Edge, Brave, any Chromium browser), open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and choose the unzipped folder.
 3. Pin the extension to the toolbar.
 
 ## Connect it to WordPress
 
-1. In WordPress, go to **Users → Profile → Application Passwords**, enter a name such as "Where to Buy extension" and click **Add New Application Password**. Copy the password it shows. Application Passwords need an HTTPS site.
+1. In WordPress, go to **Users → Profile → Application Passwords**, enter a name such as "PickShelf extension" and click **Add New Application Password**. Copy the password it shows. Application Passwords need an HTTPS site.
 2. Open the extension's **Settings** (right-click the icon → Options) and enter your site address, WordPress user name and the Application Password.
 3. Click **Save & test connection** and allow access to your site when Chrome asks.
 
@@ -23,7 +23,7 @@ The password is stored only in this browser. You can revoke it any time from you
 3. Use **Pick** next to a field, then click text on the page to use it (select part of the text first to use just that). **Pick** on Longer notes adds to what's there. **Pick an image on the page** adds any image you click, from this page or another one. You can also paste an image address.
 4. For the link, paste your affiliate link, or choose **Use a cloaked link** and pick one of your Offer Link Cloaker links. Click **Add link** to add another store's link; a link filled in when you save is added too.
 5. Tick categories (or type new ones), tick the images to use and their image roles. Roles an image doesn't fit can't be ticked. Primary becomes the featured image.
-6. Click **Add as a draft** (or **Add and publish**, if Where to Buy → Affiliate Tools → Imported items is set to publish). Your site copies the images into its Media Library.
+6. Click **Add as a draft** (or **Add and publish**, if PickShelf → Affiliate Tools → Imported items is set to publish). Your site copies the images into its Media Library.
 
 ## Update an item you already have
 
