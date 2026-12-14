@@ -3,12 +3,12 @@
  * Bulk "Write with AI": the chosen items wait in a queue and are written one at a time in the
  * background (WP-Cron), so a slow page never times out an admin screen.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Ai;
+namespace BignallRSAffiliateTools\Ai;
 
 final class Queue {
 

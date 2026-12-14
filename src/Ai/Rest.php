@@ -3,14 +3,14 @@
  * REST routes for the item editor: write with AI (returns text, saves nothing) and use the
  * suggested product image as the item's photo.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Ai;
+namespace BignallRSAffiliateTools\Ai;
 
-use PickShelf\Items;
+use BignallRS\Items;
 
 final class Rest {
 

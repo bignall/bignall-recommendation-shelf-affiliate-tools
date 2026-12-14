@@ -1,16 +1,16 @@
 <?php
 /**
  * Item meta Write with AI keeps. The keys start with _wtb_ (not _wtbp_) so they match what
- * PickShelf 0.12.0's preview of this feature saved.
+ * Recommendation Shelf 0.12.0's preview of this feature saved.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Ai;
+namespace BignallRSAffiliateTools\Ai;
 
-use PickShelf\Items;
+use BignallRS\Items;
 
 final class Meta {
 

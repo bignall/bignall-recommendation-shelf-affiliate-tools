@@ -1,20 +1,20 @@
 <?php
 /**
- * PickShelf → AI Writing: the Anthropic API key, model, effort and voice, and recent runs.
+ * Recommendation Shelf → AI Writing: the Anthropic API key, model, effort and voice, and recent runs.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Admin;
+namespace BignallRSAffiliateTools\Admin;
 
-use PickShelfAffiliateTools\Ai\Settings;
-use PickShelfAffiliateTools\Ai\Writer;
-use PickShelf\Items;
-use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Plugin;
-use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Settings\Fields;
-use PickShelfAffiliateTools\Vendor\Bignall\WPFoundation\Settings\SettingsPage as Page;
+use BignallRSAffiliateTools\Ai\Settings;
+use BignallRSAffiliateTools\Ai\Writer;
+use BignallRS\Items;
+use BignallRSAffiliateTools\Vendor\Bignall\WPFoundation\Plugin;
+use BignallRSAffiliateTools\Vendor\Bignall\WPFoundation\Settings\Fields;
+use BignallRSAffiliateTools\Vendor\Bignall\WPFoundation\Settings\SettingsPage as Page;
 
 final class AiSettingsPage {
 
@@ -29,20 +29,20 @@ final class AiSettingsPage {
 	}
 
 	public static function page(): Page {
-		return ( new Page( Settings::store(), self::SLUG, __( 'AI Writing', 'pickshelf-affiliate-tools' ) ) )
-			->parent( 'edit.php?post_type=' . Items::POST_TYPE, __( 'AI Writing', 'pickshelf-affiliate-tools' ) )
-			->tab( 'wtb-ai-main', __( 'AI Writing', 'pickshelf-affiliate-tools' ), array( self::class, 'rows' ), __( 'Write descriptions and social posts with Claude', 'pickshelf-affiliate-tools' ) );
+		return ( new Page( Settings::store(), self::SLUG, __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ) ) )
+			->parent( 'edit.php?post_type=' . Items::POST_TYPE, __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ) )
+			->tab( 'wtb-ai-main', __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'rows' ), __( 'Write descriptions and social posts with Claude', 'bignall-recommendation-shelf-affiliate-tools' ) );
 	}
 
 	public static function rows( Fields $f ): void {
 		$f->html(
 			'',
 			static function (): void {
-				echo '<p>' . esc_html__( 'On each item, “Write with AI” fills in the short description, longer notes and social posts. Claude starts from what the item already says and reads the store or sales page when that isn’t enough. It writes in its own words, without prices or ratings. The editor button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes several items in the background and marks them “Needs review”.', 'pickshelf-affiliate-tools' ) . '</p>';
+				echo '<p>' . esc_html__( 'On each item, “Write with AI” fills in the short description, longer notes and social posts. Claude starts from what the item already says and reads the store or sales page when that isn’t enough. It writes in its own words, without prices or ratings. The editor button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 				echo '<p class="description">' . wp_kses_post(
 					sprintf(
 						/* translators: %s: Anthropic link. */
-						__( 'This sends the item’s title, text and store links to Anthropic’s API, and Claude may visit the store page. See <a href="%s">Anthropic’s privacy policy</a>. Each item costs a few cents at most.', 'pickshelf-affiliate-tools' ),
+						__( 'This sends the item’s title, text and store links to Anthropic’s API, and Claude may visit the store page. See <a href="%s">Anthropic’s privacy policy</a>. Each item costs a few cents at most.', 'bignall-recommendation-shelf-affiliate-tools' ),
 						'https://www.anthropic.com/legal/privacy'
 					)
 				) . '</p>';
@@ -50,19 +50,19 @@ final class AiSettingsPage {
 		);
 		if ( Settings::keyFromConstant() ) {
 			$f->html(
-				__( 'Anthropic API key', 'pickshelf-affiliate-tools' ),
+				__( 'Anthropic API key', 'bignall-recommendation-shelf-affiliate-tools' ),
 				static function (): void {
-					echo '<p>' . wp_kses_post( __( 'Set in <code>wp-config.php</code> (<code>WTBP_ANTHROPIC_API_KEY</code>).', 'pickshelf-affiliate-tools' ) ) . '</p>';
+					echo '<p>' . wp_kses_post( __( 'Set in <code>wp-config.php</code> (<code>WTBP_ANTHROPIC_API_KEY</code>).', 'bignall-recommendation-shelf-affiliate-tools' ) ) . '</p>';
 				}
 			);
 		} else {
 			$f->secret(
 				'api_key',
-				__( 'Anthropic API key', 'pickshelf-affiliate-tools' ),
+				__( 'Anthropic API key', 'bignall-recommendation-shelf-affiliate-tools' ),
 				wp_kses_post(
 					sprintf(
 						/* translators: %s: link to the Anthropic console. */
-						__( 'Create one at <a href="%s" target="_blank" rel="noopener">platform.claude.com</a>. Or keep it out of the database with <code>define( \'WTBP_ANTHROPIC_API_KEY\', \'sk-ant-…\' );</code> in wp-config.php.', 'pickshelf-affiliate-tools' ),
+						__( 'Create one at <a href="%s" target="_blank" rel="noopener">platform.claude.com</a>. Or keep it out of the database with <code>define( \'WTBP_ANTHROPIC_API_KEY\', \'sk-ant-…\' );</code> in wp-config.php.', 'bignall-recommendation-shelf-affiliate-tools' ),
 						'https://platform.claude.com/settings/keys'
 					)
 				),
@@ -71,33 +71,33 @@ final class AiSettingsPage {
 		}
 		$f->select(
 			'model',
-			__( 'Model', 'pickshelf-affiliate-tools' ),
+			__( 'Model', 'bignall-recommendation-shelf-affiliate-tools' ),
 			array(
-				'claude-opus-5-5'   => __( 'Claude Opus 5.5 (best writing)', 'pickshelf-affiliate-tools' ),
-				'claude-sonnet-5-5' => __( 'Claude Sonnet 5.5 (cheaper)', 'pickshelf-affiliate-tools' ),
-				'claude-haiku-5-5'  => __( 'Claude Haiku 5.5 (cheapest)', 'pickshelf-affiliate-tools' ),
+				'claude-opus-5-5'   => __( 'Claude Opus 5.5 (best writing)', 'bignall-recommendation-shelf-affiliate-tools' ),
+				'claude-sonnet-5-5' => __( 'Claude Sonnet 5.5 (cheaper)', 'bignall-recommendation-shelf-affiliate-tools' ),
+				'claude-haiku-5-5'  => __( 'Claude Haiku 5.5 (cheapest)', 'bignall-recommendation-shelf-affiliate-tools' ),
 			)
 		);
 		$f->select(
 			'effort',
-			__( 'Effort', 'pickshelf-affiliate-tools' ),
+			__( 'Effort', 'bignall-recommendation-shelf-affiliate-tools' ),
 			array(
-				'low'    => __( 'Low (fastest)', 'pickshelf-affiliate-tools' ),
-				'medium' => __( 'Medium', 'pickshelf-affiliate-tools' ),
-				'high'   => __( 'High (most careful)', 'pickshelf-affiliate-tools' ),
+				'low'    => __( 'Low (fastest)', 'bignall-recommendation-shelf-affiliate-tools' ),
+				'medium' => __( 'Medium', 'bignall-recommendation-shelf-affiliate-tools' ),
+				'high'   => __( 'High (most careful)', 'bignall-recommendation-shelf-affiliate-tools' ),
 			),
-			esc_html__( 'How much Claude thinks before writing. Medium suits most items.', 'pickshelf-affiliate-tools' )
+			esc_html__( 'How much Claude thinks before writing. Medium suits most items.', 'bignall-recommendation-shelf-affiliate-tools' )
 		);
-		$f->textarea( 'voice', __( 'Voice', 'pickshelf-affiliate-tools' ), esc_html__( 'How the writing should sound, and anything Claude should always or never do.', 'pickshelf-affiliate-tools' ), rows: 6 );
-		$f->checkbox( 'fetch_pages', __( 'Store pages', 'pickshelf-affiliate-tools' ), __( 'Let Claude read the store or sales page when the item says too little', 'pickshelf-affiliate-tools' ), esc_html__( 'Amazon often blocks this; Claude then works from the item’s own text.', 'pickshelf-affiliate-tools' ) );
-		$f->checkbox( 'auto_image', __( 'Product images', 'pickshelf-affiliate-tools' ), __( 'Suggest the product image from the sales page for items without a photo', 'pickshelf-affiliate-tools' ), esc_html__( 'Never from Amazon. Bulk writing sets it as the item’s photo; in the editor you choose.', 'pickshelf-affiliate-tools' ) );
-		$f->html( __( 'Recent runs', 'pickshelf-affiliate-tools' ), array( self::class, 'history' ) );
+		$f->textarea( 'voice', __( 'Voice', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'How the writing should sound, and anything Claude should always or never do.', 'bignall-recommendation-shelf-affiliate-tools' ), rows: 6 );
+		$f->checkbox( 'fetch_pages', __( 'Store pages', 'bignall-recommendation-shelf-affiliate-tools' ), __( 'Let Claude read the store or sales page when the item says too little', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'Amazon often blocks this; Claude then works from the item’s own text.', 'bignall-recommendation-shelf-affiliate-tools' ) );
+		$f->checkbox( 'auto_image', __( 'Product images', 'bignall-recommendation-shelf-affiliate-tools' ), __( 'Suggest the product image from the sales page for items without a photo', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'Never from Amazon. Bulk writing sets it as the item’s photo; in the editor you choose.', 'bignall-recommendation-shelf-affiliate-tools' ) );
+		$f->html( __( 'Recent runs', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'history' ) );
 	}
 
 	public static function history(): void {
 		$runs = Writer::history();
 		if ( ! $runs ) {
-			echo '<p class="description">' . esc_html__( 'Nothing written yet.', 'pickshelf-affiliate-tools' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Nothing written yet.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 			return;
 		}
 		echo '<table class="widefat striped" style="max-width:52rem"><tbody>';
@@ -108,7 +108,7 @@ final class AiSettingsPage {
 				esc_html( wp_date( 'M j, g:i a', (int) $run['time'] ) ),
 				esc_url( (string) get_edit_post_link( (int) $run['item'] ) ),
 				esc_html( '' !== $title ? $title : '#' . (int) $run['item'] ),
-				$run['ok'] ? '<span class="wtb-status wtb-status--ok">' . esc_html__( 'Written', 'pickshelf-affiliate-tools' ) . '</span>' : '<span class="wtb-status wtb-status--bad">' . esc_html__( 'Failed', 'pickshelf-affiliate-tools' ) . '</span>',
+				$run['ok'] ? '<span class="wtb-status wtb-status--ok">' . esc_html__( 'Written', 'bignall-recommendation-shelf-affiliate-tools' ) . '</span>' : '<span class="wtb-status wtb-status--bad">' . esc_html__( 'Failed', 'bignall-recommendation-shelf-affiliate-tools' ) . '</span>',
 				esc_html( (string) $run['detail'] )
 			);
 		}

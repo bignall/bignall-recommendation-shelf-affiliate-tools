@@ -1,4 +1,4 @@
-/* PickShelf side panel: collect an item from the page, then add it to the site or update one. */
+/* Recommendation Shelf side panel: collect an item from the page, then add it to the site or update one. */
 const $ = ( id ) => document.getElementById( id );
 
 let setup = null; // From the site: stores, categories, roles…
@@ -51,7 +51,7 @@ function el( tag, attrs = {}, children = [] ) {
 	return node;
 }
 
-/** The oldest PickShelf Affiliate Tools this extension works with. */
+/** The oldest Recommendation Shelf Affiliate Tools this extension works with. */
 const MIN_PLUGIN = '0.7.0';
 
 function versionAtLeast( version, min ) {
@@ -583,7 +583,7 @@ async function loadSetup() {
 	if ( ! versionAtLeast( setup.version, MIN_PLUGIN ) ) {
 		$( 'notConnected' ).hidden = false;
 		$( 'form' ).hidden = true;
-		setStatus( 'connectError', `Your site has PickShelf Affiliate Tools ${ setup.version }. This version of the extension needs ${ MIN_PLUGIN } or newer: update the plugin, then reopen this panel.`, 'error' );
+		setStatus( 'connectError', `Your site has Recommendation Shelf Affiliate Tools ${ setup.version }. This version of the extension needs ${ MIN_PLUGIN } or newer: update the plugin, then reopen this panel.`, 'error' );
 		return false;
 	}
 	$( 'site' ).textContent = setup.site;

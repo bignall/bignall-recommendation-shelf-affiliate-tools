@@ -97,13 +97,13 @@
 				skipped = ! setField( document.getElementById( 'wtb-social-long' ), r.social_long, replace ) || skipped;
 				setField( document.getElementById( 'wtb-social-tags' ), ( r.hashtags || [] ).join( ' ' ), replace );
 				// You're looking at it: tick Reviewed so saving puts it in the rotation (untick to hold it back).
-				var reviewed = document.querySelector( 'input[name="pickshelf_social[reviewed]"]' );
+				var reviewed = document.querySelector( 'input[name="bignall_rs_social[reviewed]"]' );
 				if ( reviewed ) {
 					reviewed.checked = true;
 				}
 			}
-			hidden( 'pickshelf_social[ai_at]', '1' );
-			hidden( 'pickshelf_social[ai_source]', r.read_page ? 'page' : 'item' );
+			hidden( 'bignall_rs_social[ai_at]', '1' );
+			hidden( 'bignall_rs_social[ai_source]', r.read_page ? 'page' : 'item' );
 
 			var msg = t.done + ' ' + ( r.read_page ? t.readPage : t.fromItem );
 			if ( skipped && ! replace ) {

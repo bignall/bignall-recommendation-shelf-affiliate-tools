@@ -1,6 +1,6 @@
 <?php
 /**
- * REST routes for the PickShelf browser extension. It signs in with an Application Password.
+ * REST routes for the Recommendation Shelf browser extension. It signs in with an Application Password.
  *
  *   GET  wtbp/v1/extractor/setup          Site name, stores, categories and image roles.
  *   GET  wtbp/v1/extractor/links?search=  Cloaked links to choose from.
@@ -9,14 +9,14 @@
  *   GET  wtbp/v1/extractor/items/<id>     One item, as the extension shows it.
  *   POST wtbp/v1/extractor/items/<id>     Change an item (see Extractor::update()).
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools;
+namespace BignallRSAffiliateTools;
 
-use PickShelf\Items;
+use BignallRS\Items;
 
 final class ExtractorRest {
 

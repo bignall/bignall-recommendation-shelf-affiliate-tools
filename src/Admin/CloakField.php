@@ -4,25 +4,25 @@
  * item makes (or reuses) an Offer Link Cloaker link for the URL and points the store at it,
  * so its clicks are counted. Stores already on a cloaked link show their clicks instead.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Admin;
+namespace BignallRSAffiliateTools\Admin;
 
-use PickShelf\Items;
-use PickShelfAffiliateTools\Cloak;
-use PickShelfAffiliateTools\Settings;
-use PickShelfAffiliateTools\Stats;
+use BignallRS\Items;
+use BignallRSAffiliateTools\Cloak;
+use BignallRSAffiliateTools\Settings;
+use BignallRSAffiliateTools\Stats;
 
 final class CloakField {
 
 	private const NOTICE = 'wtbp_cloak_errors_';
 
 	public static function init(): void {
-		add_action( 'pickshelf_item_link_fields', array( self::class, 'field' ), 10, 3 );
-		add_action( 'pickshelf_item_links_saved', array( self::class, 'save' ), 10, 3 );
+		add_action( 'bignall_rs_item_link_fields', array( self::class, 'field' ), 10, 3 );
+		add_action( 'bignall_rs_item_links_saved', array( self::class, 'save' ), 10, 3 );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 	}
 
@@ -51,7 +51,7 @@ final class CloakField {
 				echo esc_html(
 					sprintf(
 						/* translators: 1: clicks in 7 days, 2: clicks in 30 days, 3: all-time clicks */
-						__( 'Clicks: %1$d this week, %2$d in 30 days, %3$d in all.', 'pickshelf-affiliate-tools' ),
+						__( 'Clicks: %1$d this week, %2$d in 30 days, %3$d in all.', 'bignall-recommendation-shelf-affiliate-tools' ),
 						$counts['d7'],
 						$counts['d30'],
 						$counts['total']
@@ -60,7 +60,7 @@ final class CloakField {
 			}
 			$edit = Cloak::editUrl( $entry['alc'] );
 			if ( '' !== $edit ) {
-				echo '<a href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit cloaked link', 'pickshelf-affiliate-tools' ) . '</a>';
+				echo '<a href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit cloaked link', 'bignall-recommendation-shelf-affiliate-tools' ) . '</a>';
 			}
 			echo '</span>';
 			return;
@@ -68,11 +68,11 @@ final class CloakField {
 		if ( ! self::allowed( $store ) ) {
 			return;
 		}
-		$name = 'pickshelf_links[' . $id . '][wtbp_cloak]';
+		$name = 'bignall_rs_links[' . $id . '][wtbp_cloak]';
 		?>
 		<label style="display:block;margin-top:4px">
 			<input type="checkbox" name="<?php echo esc_attr( $name ); ?>" value="1" />
-			<?php esc_html_e( 'Cloak this link (makes a /go/ link that counts clicks)', 'pickshelf-affiliate-tools' ); ?>
+			<?php esc_html_e( 'Cloak this link (makes a /go/ link that counts clicks)', 'bignall-recommendation-shelf-affiliate-tools' ); ?>
 		</label>
 		<?php
 	}
@@ -91,13 +91,13 @@ final class CloakField {
 			if ( empty( $row['wtbp_cloak'] ) || $entry['alc'] > 0 || '' === $entry['url'] ) {
 				continue;
 			}
-			$store = \PickShelf\Stores::find( (string) $store_id );
+			$store = \BignallRS\Stores::find( (string) $store_id );
 			if ( null === $store || ! self::allowed( $store ) ) {
 				continue;
 			}
 			if ( ! Items::isUrl( $entry['url'] ) || ! Items::hostAllowed( $store, $entry['url'] ) ) {
 				/* translators: %s: store name */
-				$errors[] = sprintf( __( 'The %s link wasn’t cloaked because it isn’t a working link for that store yet. Fix it and try again.', 'pickshelf-affiliate-tools' ), (string) $store['name'] );
+				$errors[] = sprintf( __( 'The %s link wasn’t cloaked because it isn’t a working link for that store yet. Fix it and try again.', 'bignall-recommendation-shelf-affiliate-tools' ), (string) $store['name'] );
 				continue;
 			}
 			$link_id = Cloak::linkForUrl( Items::withTag( $store, $entry['url'] ), trim( $title . ' – ' . $store['name'] ) );

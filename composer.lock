@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "21e3894ac1085a79a79c8de8579959a4",
+    "content-hash": "39c162c14cda4ff9810f4aea75c08db0",
     "packages": [
         {
             "name": "bignall/wp-foundation",

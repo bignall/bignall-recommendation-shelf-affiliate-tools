@@ -2,12 +2,12 @@
 /**
  * Pro settings (option wtbp_settings).
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools;
+namespace BignallRSAffiliateTools;
 
 final class Settings {
 

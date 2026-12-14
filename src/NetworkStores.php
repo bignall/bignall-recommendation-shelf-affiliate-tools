@@ -4,14 +4,14 @@
  * Buy's store list the first time they're needed, and left alone after that (you can rename,
  * reorder, switch off or give them a logo in Store Settings).
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools;
+namespace BignallRSAffiliateTools;
 
-use PickShelf\Stores;
+use BignallRS\Stores;
 
 final class NetworkStores {
 

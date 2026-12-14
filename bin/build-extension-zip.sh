@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Build the PickShelf browser extension zip (load it unpacked in Chrome, or upload to the Chrome Web Store).
+# Build the Recommendation Shelf browser extension zip (load it unpacked in Chrome, or upload to the Chrome Web Store).
 # Usage: bin/build-extension-zip.sh [output-dir]   (default: dist/)
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="${1:-$ROOT/dist}"; mkdir -p "$OUT"; OUT="$(cd "$OUT" && pwd)"
 VERSION="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$ROOT/browser-extension/manifest.json")"
-ZIP="$OUT/pickshelf-extension-$VERSION.zip"
+ZIP="$OUT/bignall-rs-extension-$VERSION.zip"
 
 for f in "$ROOT"/browser-extension/*.js; do node --check "$f"; done
 rm -f "$ZIP"

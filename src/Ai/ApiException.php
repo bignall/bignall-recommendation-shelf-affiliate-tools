@@ -2,12 +2,12 @@
 /**
  * A failed call to the Anthropic API.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Ai;
+namespace BignallRSAffiliateTools\Ai;
 
 final class ApiException extends \RuntimeException {
 

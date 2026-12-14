@@ -8,17 +8,17 @@
  * ratings or review counts (Amazon's rules), and no claims that the owner uses something unless
  * the item's notes say so.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Ai;
+namespace BignallRSAffiliateTools\Ai;
 
-use PickShelf\Cloaker;
-use PickShelf\Items;
-use PickShelf\Social;
-use PickShelf\Stores;
+use BignallRS\Cloaker;
+use BignallRS\Items;
+use BignallRS\Social;
+use BignallRS\Stores;
 
 final class Writer {
 
@@ -37,10 +37,10 @@ final class Writer {
 	public static function write( int $item_id ): array|\WP_Error {
 		$post = get_post( $item_id );
 		if ( ! $post || Items::POST_TYPE !== $post->post_type ) {
-			return new \WP_Error( 'wtbp_ai_item', __( 'That item doesn’t exist.', 'pickshelf-affiliate-tools' ) );
+			return new \WP_Error( 'wtbp_ai_item', __( 'That item doesn’t exist.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		}
 		if ( ! Settings::isConfigured() ) {
-			return new \WP_Error( 'wtbp_ai_no_key', __( 'Add an Anthropic API key under PickShelf → AI Writing first.', 'pickshelf-affiliate-tools' ) );
+			return new \WP_Error( 'wtbp_ai_no_key', __( 'Add an Anthropic API key under Recommendation Shelf → AI Writing first.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		}
 		if ( function_exists( 'set_time_limit' ) ) {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- reading a page and writing can take a minute or two.
@@ -105,12 +105,12 @@ final class Writer {
 			return self::fail( $item_id, self::apiError( $e ) );
 		} catch ( \Throwable $e ) {
 			/* translators: %s: error message. */
-			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_error', sprintf( __( 'Writing failed: %s', 'pickshelf-affiliate-tools' ), $e->getMessage() ) ) );
+			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_error', sprintf( __( 'Writing failed: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $e->getMessage() ) ) );
 		}
 
 		$stop = (string) ( $message['stop_reason'] ?? '' );
 		if ( 'refusal' === $stop ) {
-			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_refusal', __( 'Claude declined to write about this item.', 'pickshelf-affiliate-tools' ) ) );
+			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_refusal', __( 'Claude declined to write about this item.', 'bignall-recommendation-shelf-affiliate-tools' ) ) );
 		}
 
 		$json      = '';
@@ -130,9 +130,9 @@ final class Writer {
 		$read_page = $read_page || $turns > 0;
 		$data      = json_decode( $json, true );
 		if ( ! is_array( $data ) || ! isset( $data['social_short'] ) ) {
-			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'pickshelf-affiliate-tools' ) : __( 'The answer wasn’t in the expected format.', 'pickshelf-affiliate-tools' );
+			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'bignall-recommendation-shelf-affiliate-tools' ) : __( 'The answer wasn’t in the expected format.', 'bignall-recommendation-shelf-affiliate-tools' );
 			/* translators: %s: reason. */
-			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_format', sprintf( __( 'Writing failed: %s', 'pickshelf-affiliate-tools' ), $why ) ) );
+			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_format', sprintf( __( 'Writing failed: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $why ) ) );
 		}
 
 		$image = esc_url_raw( trim( (string) ( $data['image_url'] ?? '' ) ), array( 'https' ) );
@@ -150,7 +150,7 @@ final class Writer {
 			'comment'      => trim( sanitize_textarea_field( (string) ( $data['comment'] ?? '' ) ) ),
 			'model'        => $used,
 		);
-		self::log( $item_id, true, $result['read_page'] ? __( 'Read the store page', 'pickshelf-affiliate-tools' ) : __( 'From the item’s own text', 'pickshelf-affiliate-tools' ), $used );
+		self::log( $item_id, true, $result['read_page'] ? __( 'Read the store page', 'bignall-recommendation-shelf-affiliate-tools' ) : __( 'From the item’s own text', 'bignall-recommendation-shelf-affiliate-tools' ), $used );
 		return $result;
 	}
 
@@ -181,20 +181,20 @@ final class Writer {
 	private static function apiError( ApiException $e ): \WP_Error {
 		if ( 0 === $e->status ) {
 			/* translators: %s: error message. */
-			return new \WP_Error( 'wtbp_ai_connect', sprintf( __( 'Couldn’t reach the Anthropic API: %s', 'pickshelf-affiliate-tools' ), $e->getMessage() ) );
+			return new \WP_Error( 'wtbp_ai_connect', sprintf( __( 'Couldn’t reach the Anthropic API: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $e->getMessage() ) );
 		}
 		if ( 401 === $e->status || 403 === $e->status ) {
-			return new \WP_Error( 'wtbp_ai_auth', __( 'The Anthropic API key was refused. Check it under PickShelf → AI Writing.', 'pickshelf-affiliate-tools' ) );
+			return new \WP_Error( 'wtbp_ai_auth', __( 'The Anthropic API key was refused. Check it under Recommendation Shelf → AI Writing.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		}
 		if ( 429 === $e->status ) {
-			return new \WP_Error( 'wtbp_ai_rate', __( 'The Anthropic API is busy (rate limit). Try again in a few minutes.', 'pickshelf-affiliate-tools' ) );
+			return new \WP_Error( 'wtbp_ai_rate', __( 'The Anthropic API is busy (rate limit). Try again in a few minutes.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		}
 		if ( $e->status >= 500 ) {
-			return new \WP_Error( 'wtbp_ai_busy', __( 'Anthropic’s servers are busy or having trouble right now. Try again in a few minutes.', 'pickshelf-affiliate-tools' ) );
+			return new \WP_Error( 'wtbp_ai_busy', __( 'Anthropic’s servers are busy or having trouble right now. Try again in a few minutes.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		}
 		$detail = '' !== $e->getMessage() ? $e->getMessage() : sprintf( 'HTTP %d', $e->status );
 		/* translators: %s: error from the Anthropic API. */
-		return new \WP_Error( 'wtbp_ai_api', sprintf( __( 'The Anthropic API returned an error: %s', 'pickshelf-affiliate-tools' ), $detail ) );
+		return new \WP_Error( 'wtbp_ai_api', sprintf( __( 'The Anthropic API returned an error: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $detail ) );
 	}
 
 	/**
@@ -232,7 +232,7 @@ final class Writer {
 			array_unshift(
 				$stores,
 				array(
-					'name'   => __( 'the product’s own page', 'pickshelf-affiliate-tools' ),
+					'name'   => __( 'the product’s own page', 'bignall-recommendation-shelf-affiliate-tools' ),
 					'page'   => $read,
 					'amazon' => self::isAmazon( $read ),
 				)
@@ -281,7 +281,7 @@ final class Writer {
 			$lines[] = 'Categories: ' . implode( ', ', $facts['categories'] );
 		}
 		foreach ( $facts['stores'] as $store ) {
-			$lines[] = __( 'the product’s own page', 'pickshelf-affiliate-tools' ) === $store['name']
+			$lines[] = __( 'the product’s own page', 'bignall-recommendation-shelf-affiliate-tools' ) === $store['name']
 				? 'Product page (read this first): ' . $store['page']
 				: 'Sold at ' . $store['name'] . ( '' !== $store['page'] ? ': ' . $store['page'] : '' );
 		}
@@ -336,7 +336,7 @@ final class Writer {
 			$args     = array(
 				'redirection' => 0,
 				'timeout'     => 8,
-				'user-agent'  => 'Mozilla/5.0 (compatible; PickShelfAffiliateTools/' . \PickShelfAffiliateTools\App::version() . '; +' . home_url( '/' ) . ')',
+				'user-agent'  => 'Mozilla/5.0 (compatible; BignallRSAffiliateTools/' . \BignallRSAffiliateTools\App::version() . '; +' . home_url( '/' ) . ')',
 			);
 			$response = wp_safe_remote_head( $url, $args );
 			$code     = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );

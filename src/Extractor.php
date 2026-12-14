@@ -1,20 +1,20 @@
 <?php
 /**
- * Offer extractor: what the PickShelf browser extension sends (title, descriptions, a store
- * link or cloaked link, categories, images with image roles) becomes a PickShelf item.
+ * Offer extractor: what the Recommendation Shelf browser extension sends (title, descriptions, a store
+ * link or cloaked link, categories, images with image roles) becomes a Recommendation Shelf item.
  * The REST routes are in ExtractorRest.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools;
+namespace BignallRSAffiliateTools;
 
 use AffLinkCloaker\Links;
-use PickShelf\Items;
-use PickShelf\Stores;
-use PickShelfAffiliateTools\Ai\Apply;
+use BignallRS\Items;
+use BignallRS\Stores;
+use BignallRSAffiliateTools\Ai\Apply;
 use WP_Error;
 
 final class Extractor {
@@ -277,7 +277,7 @@ final class Extractor {
 		$updating = $item_id > 0;
 		$title    = trim( sanitize_text_field( (string) ( $data['title'] ?? '' ) ) );
 		if ( '' === $title && ( ! $updating || array_key_exists( 'title', $data ) ) ) {
-			return new WP_Error( 'wtbp_extract_title', __( 'The item needs a title.', 'pickshelf-affiliate-tools' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wtbp_extract_title', __( 'The item needs a title.', 'bignall-recommendation-shelf-affiliate-tools' ), array( 'status' => 400 ) );
 		}
 
 		// Check every store link before changing anything.
@@ -360,7 +360,7 @@ final class Extractor {
 		$store_id = sanitize_key( (string) ( $row['store'] ?? '' ) );
 		if ( $alc > 0 ) {
 			if ( ! Cloak::active() || Links::POST_TYPE !== get_post_type( $alc ) ) {
-				return new WP_Error( 'wtbp_extract_link', __( 'That cloaked link wasn’t found.', 'pickshelf-affiliate-tools' ), array( 'status' => 400 ) );
+				return new WP_Error( 'wtbp_extract_link', __( 'That cloaked link wasn’t found.', 'bignall-recommendation-shelf-affiliate-tools' ), array( 'status' => 400 ) );
 			}
 			$network = Links::meta( $alc, 'source' );
 			if ( '' !== NetworkStores::storeIdFor( $network ) ) {
@@ -371,7 +371,7 @@ final class Extractor {
 		} elseif ( '' !== $url ) {
 			if ( ! Items::isUrl( $url ) ) {
 				/* translators: %s: the link */
-				return new WP_Error( 'wtbp_extract_link', sprintf( __( 'This store link isn’t a full web address: %s', 'pickshelf-affiliate-tools' ), $url ), array( 'status' => 400 ) );
+				return new WP_Error( 'wtbp_extract_link', sprintf( __( 'This store link isn’t a full web address: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $url ), array( 'status' => 400 ) );
 			}
 			$store_id = '' !== $store_id ? $store_id : self::matchStore( Stores::all(), $url );
 		} else {
@@ -379,13 +379,13 @@ final class Extractor {
 		}
 		$store = '' !== $store_id ? Stores::find( $store_id ) : null;
 		if ( null === $store ) {
-			return new WP_Error( 'wtbp_extract_store', __( 'Choose the store each link is for.', 'pickshelf-affiliate-tools' ), array( 'status' => 400 ) );
+			return new WP_Error( 'wtbp_extract_store', __( 'Choose the store each link is for.', 'bignall-recommendation-shelf-affiliate-tools' ), array( 'status' => 400 ) );
 		}
 		$problem = '';
 		if ( '' !== $url && ! Items::hostAllowed( $store, $url ) ) {
 			$problem = sprintf(
 				/* translators: %s: store name */
-				__( 'The %s link was saved, but it doesn’t go to that store, so its button stays hidden until the link or the store’s domains are fixed.', 'pickshelf-affiliate-tools' ),
+				__( 'The %s link was saved, but it doesn’t go to that store, so its button stays hidden until the link or the store’s domains are fixed.', 'bignall-recommendation-shelf-affiliate-tools' ),
 				(string) $store['name']
 			);
 		}
@@ -416,7 +416,7 @@ final class Extractor {
 			if ( ! $found ) {
 				if ( ! $tax || ! current_user_can( $tax->cap->manage_terms ) ) {
 					/* translators: %s: category name */
-					$problems[] = sprintf( __( 'The new category “%s” wasn’t added: you can’t add categories.', 'pickshelf-affiliate-tools' ), $name );
+					$problems[] = sprintf( __( 'The new category “%s” wasn’t added: you can’t add categories.', 'bignall-recommendation-shelf-affiliate-tools' ), $name );
 					continue;
 				}
 				$found = wp_insert_term( $name, Items::TAXONOMY );
@@ -447,7 +447,7 @@ final class Extractor {
 		}
 		$adding = array_filter( $images, static fn ( array $i ): bool => empty( $i['id'] ) );
 		if ( $adding && ! current_user_can( 'upload_files' ) ) {
-			return array( __( 'The images weren’t changed: this user can’t upload files.', 'pickshelf-affiliate-tools' ) );
+			return array( __( 'The images weren’t changed: this user can’t upload files.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		}
 		require_once ABSPATH . 'wp-admin/includes/media.php';
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -472,7 +472,7 @@ final class Extractor {
 				$id  = media_sideload_image( $src, $item_id, '' !== $alt ? $alt : $title, 'id' );
 				if ( is_wp_error( $id ) ) {
 					/* translators: 1: image address, 2: error message */
-					$problems[] = sprintf( __( 'Couldn’t copy %1$s: %2$s', 'pickshelf-affiliate-tools' ), $src, $id->get_error_message() );
+					$problems[] = sprintf( __( 'Couldn’t copy %1$s: %2$s', 'bignall-recommendation-shelf-affiliate-tools' ), $src, $id->get_error_message() );
 					continue;
 				}
 				$id = (int) $id;

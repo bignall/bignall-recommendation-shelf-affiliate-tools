@@ -1,29 +1,29 @@
 <?php
 /**
- * Write with AI in PickShelf's Social posts box (through its pickshelf_social_box_top
- * and pickshelf_social_box_saved hooks), and the "Write with AI" bulk action and progress
+ * Write with AI in Recommendation Shelf's Social posts box (through its bignall_rs_social_box_top
+ * and bignall_rs_social_box_saved hooks), and the "Write with AI" bulk action and progress
  * notice in the Items list.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Admin;
+namespace BignallRSAffiliateTools\Admin;
 
-use PickShelf\Items;
-use PickShelfAffiliateTools\Ai\Meta;
-use PickShelfAffiliateTools\Ai\Queue;
-use PickShelfAffiliateTools\Ai\Settings as AiSettings;
-use PickShelfAffiliateTools\App;
+use BignallRS\Items;
+use BignallRSAffiliateTools\Ai\Meta;
+use BignallRSAffiliateTools\Ai\Queue;
+use BignallRSAffiliateTools\Ai\Settings as AiSettings;
+use BignallRSAffiliateTools\App;
 
 final class AiBox {
 
 	private const BULK = 'wtbp_ai_write';
 
 	public static function init(): void {
-		add_action( 'pickshelf_social_box_top', array( self::class, 'render' ) );
-		add_action( 'pickshelf_social_box_saved', array( self::class, 'save' ), 10, 2 );
+		add_action( 'bignall_rs_social_box_top', array( self::class, 'render' ) );
+		add_action( 'bignall_rs_social_box_saved', array( self::class, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_filter( 'bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'bulkActions' ) );
 		add_filter( 'handle_bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'handleBulk' ), 10, 3 );
@@ -44,14 +44,14 @@ final class AiBox {
 				'item' => (int) get_the_ID(),
 				'ns'   => 'wtbp/v1',
 				'text' => array(
-					'working'   => __( 'Claude is reading and writing. This can take a minute or two…', 'pickshelf-affiliate-tools' ),
-					'done'      => __( 'Done. Read it through, change anything that isn’t right, then save.', 'pickshelf-affiliate-tools' ),
-					'readPage'  => __( 'Claude read the store page.', 'pickshelf-affiliate-tools' ),
-					'fromItem'  => __( 'Written from the item’s own text.', 'pickshelf-affiliate-tools' ),
-					'kept'      => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'pickshelf-affiliate-tools' ),
-					'failed'    => __( 'Writing failed:', 'pickshelf-affiliate-tools' ),
-					'imageDone' => __( 'Photo set.', 'pickshelf-affiliate-tools' ),
-					'saveFirst' => __( 'Save the item once (as a draft is fine) before writing with AI.', 'pickshelf-affiliate-tools' ),
+					'working'   => __( 'Claude is reading and writing. This can take a minute or two…', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'done'      => __( 'Done. Read it through, change anything that isn’t right, then save.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'readPage'  => __( 'Claude read the store page.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'fromItem'  => __( 'Written from the item’s own text.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'kept'      => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'failed'    => __( 'Writing failed:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'imageDone' => __( 'Photo set.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'saveFirst' => __( 'Save the item once (as a draft is fine) before writing with AI.', 'bignall-recommendation-shelf-affiliate-tools' ),
 				),
 			)
 		);
@@ -64,33 +64,33 @@ final class AiBox {
 		<div class="wtb-ai">
 			<?php if ( AiSettings::isConfigured() ) : ?>
 				<p class="wtb-ai__bar">
-					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'pickshelf-affiliate-tools' ); ?></button>
+					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
 					<span class="wtb-ai__opts">
-						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'pickshelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Longer notes', 'pickshelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'pickshelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'pickshelf-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Longer notes', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 					</span>
 				</p>
 				<p class="wtb-ai__page">
-					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'pickshelf-affiliate-tools' ); ?></label>
-					<input type="url" id="wtb-read-page" name="pickshelf_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( (string) get_post_meta( $post->ID, Meta::READ_PAGE, true ) ); ?>" />
-					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'pickshelf-affiliate-tools' ); ?></span>
+					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+					<input type="url" id="wtb-read-page" name="bignall_rs_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( (string) get_post_meta( $post->ID, Meta::READ_PAGE, true ) ); ?>" />
+					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span>
 				</p>
 				<p class="wtb-ai__status" role="status" aria-live="polite"></p>
 				<div class="wtb-ai__image" hidden>
 					<img alt="" />
-					<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'pickshelf-affiliate-tools' ); ?></button>
-					<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'pickshelf-affiliate-tools' ); ?></span></p>
+					<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
+					<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span></p>
 				</div>
 				<?php if ( $at ) : ?>
 					<p class="description">
 					<?php
 					printf(
 						/* translators: 1: date, 2: where the text came from. */
-						esc_html__( 'Last written with AI on %1$s (%2$s).', 'pickshelf-affiliate-tools' ),
+						esc_html__( 'Last written with AI on %1$s (%2$s).', 'bignall-recommendation-shelf-affiliate-tools' ),
 						esc_html( wp_date( (string) get_option( 'date_format' ), $at ) ),
-						'page' === $source ? esc_html__( 'read the store page', 'pickshelf-affiliate-tools' ) : esc_html__( 'from the item’s own text', 'pickshelf-affiliate-tools' )
+						'page' === $source ? esc_html__( 'read the store page', 'bignall-recommendation-shelf-affiliate-tools' ) : esc_html__( 'from the item’s own text', 'bignall-recommendation-shelf-affiliate-tools' )
 					);
 					?>
 					</p>
@@ -100,7 +100,7 @@ final class AiBox {
 					<?php
 					printf(
 						/* translators: %s: link to the AI Writing settings. */
-						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to write these with AI.', 'pickshelf-affiliate-tools' ) ),
+						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to write these with AI.', 'bignall-recommendation-shelf-affiliate-tools' ) ),
 						esc_url( AiSettingsPage::url() )
 					);
 					?>
@@ -134,7 +134,7 @@ final class AiBox {
 	/** @param array<string, string> $actions */
 	public static function bulkActions( array $actions ): array {
 		if ( AiSettings::isConfigured() ) {
-			$actions[ self::BULK ] = __( 'Write with AI', 'pickshelf-affiliate-tools' );
+			$actions[ self::BULK ] = __( 'Write with AI', 'bignall-recommendation-shelf-affiliate-tools' );
 		}
 		return $actions;
 	}
@@ -165,14 +165,14 @@ final class AiBox {
 		$queued = isset( $_GET['wtbp_ai_queued'] ) ? absint( $_GET['wtbp_ai_queued'] ) : 0;
 		if ( $queued ) {
 			/* translators: %d: number of items. */
-			echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( sprintf( _n( '%d item is queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', '%d items are queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', $queued, 'pickshelf-affiliate-tools' ), $queued ) ) . '</p></div>';
+			echo '<div class="notice notice-info is-dismissible"><p>' . esc_html( sprintf( _n( '%d item is queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', '%d items are queued for writing with AI. They’re written one at a time in the background and marked “Needs review”.', $queued, 'bignall-recommendation-shelf-affiliate-tools' ), $queued ) ) . '</p></div>';
 		} elseif ( $pending ) {
 			/* translators: 1: items left, 2: items done. */
-			echo '<div class="notice notice-info"><p>' . esc_html( sprintf( __( 'Writing with AI: %1$d left, %2$d done. Reload to see progress.', 'pickshelf-affiliate-tools' ), $pending, $status['done'] ) ) . '</p></div>';
+			echo '<div class="notice notice-info"><p>' . esc_html( sprintf( __( 'Writing with AI: %1$d left, %2$d done. Reload to see progress.', 'bignall-recommendation-shelf-affiliate-tools' ), $pending, $status['done'] ) ) . '</p></div>';
 		}
 		if ( $status['failed'] && ! $pending ) {
 			/* translators: 1: number of failed items, 2: the last error. */
-			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( sprintf( __( 'Writing with AI failed for %1$d item(s). Last error: %2$s', 'pickshelf-affiliate-tools' ), $status['failed'], $status['error'] ) ) . '</p></div>';
+			echo '<div class="notice notice-warning is-dismissible"><p>' . esc_html( sprintf( __( 'Writing with AI failed for %1$d item(s). Last error: %2$s', 'bignall-recommendation-shelf-affiliate-tools' ), $status['failed'], $status['error'] ) ) . '</p></div>';
 			// Shown once.
 			update_option(
 				Queue::STATUS,

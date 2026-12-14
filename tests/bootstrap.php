@@ -2,7 +2,7 @@
 /**
  * Unit test bootstrap: WordPress isn't loaded, so stand in for the few functions the tested code calls.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 require dirname( __DIR__ ) . '/vendor-prefixed/autoload.php';

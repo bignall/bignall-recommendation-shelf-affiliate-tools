@@ -1,21 +1,21 @@
 <?php
 /**
- * PickShelf → Import Offers: make items from your WarriorPlus offers (listed from the
+ * Recommendation Shelf → Import Offers: make items from your WarriorPlus offers (listed from the
  * WarriorPlus API through Offer Link Cloaker) or from pasted JVZoo links.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Admin;
+namespace BignallRSAffiliateTools\Admin;
 
 use AffLinkCloaker\Importer;
 use AffLinkCloaker\Sources\Offer;
-use PickShelf\Items;
-use PickShelfAffiliateTools\Cloak;
-use PickShelfAffiliateTools\OfferImport;
-use PickShelfAffiliateTools\Settings;
+use BignallRS\Items;
+use BignallRSAffiliateTools\Cloak;
+use BignallRSAffiliateTools\OfferImport;
+use BignallRSAffiliateTools\Settings;
 
 final class ImportPage {
 
@@ -29,11 +29,11 @@ final class ImportPage {
 	}
 
 	public static function url( array $args = array() ): string {
-		return add_query_arg( $args, admin_url( 'edit.php?post_type=pickshelf_item&page=' . self::SLUG ) );
+		return add_query_arg( $args, admin_url( 'edit.php?post_type=bignall_rs_item&page=' . self::SLUG ) );
 	}
 
 	public static function menu(): void {
-		add_submenu_page( 'edit.php?post_type=pickshelf_item', __( 'Import Offers', 'pickshelf-affiliate-tools' ), __( 'Import Offers', 'pickshelf-affiliate-tools' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
+		add_submenu_page( 'edit.php?post_type=bignall_rs_item', __( 'Import Offers', 'bignall-recommendation-shelf-affiliate-tools' ), __( 'Import Offers', 'bignall-recommendation-shelf-affiliate-tools' ), 'edit_posts', self::SLUG, array( self::class, 'render' ) );
 	}
 
 	private static function tab(): string {
@@ -43,7 +43,7 @@ final class ImportPage {
 
 	public static function handle(): void {
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'You can’t do that.', 'pickshelf-affiliate-tools' ), 403 );
+			wp_die( esc_html__( 'You can’t do that.', 'bignall-recommendation-shelf-affiliate-tools' ), 403 );
 		}
 		check_admin_referer( 'wtbp_import' );
 
@@ -77,7 +77,7 @@ final class ImportPage {
 					$errors[] = $row['url'] . ': ' . $offer->get_error_message();
 				} elseif ( 'jvzoo' !== $offer->source && 'warriorplus' !== $offer->source ) {
 					/* translators: %s: pasted URL */
-					$errors[] = sprintf( __( '%s isn’t a JVZoo or WarriorPlus affiliate link.', 'pickshelf-affiliate-tools' ), $row['url'] );
+					$errors[] = sprintf( __( '%s isn’t a JVZoo or WarriorPlus affiliate link.', 'bignall-recommendation-shelf-affiliate-tools' ), $row['url'] );
 				} else {
 					$offers[] = $offer;
 				}
@@ -103,8 +103,8 @@ final class ImportPage {
 		$tab = self::tab();
 		?>
 		<div class="wrap">
-			<h1><?php esc_html_e( 'Import Offers', 'pickshelf-affiliate-tools' ); ?></h1>
-			<p><?php esc_html_e( 'Make a PickShelf item for each offer you promote. Each item gets the offer’s cloaked link, so clicks are counted and the button hides itself if the offer stops paying.', 'pickshelf-affiliate-tools' ); ?></p>
+			<h1><?php esc_html_e( 'Import Offers', 'bignall-recommendation-shelf-affiliate-tools' ); ?></h1>
+			<p><?php esc_html_e( 'Make a Recommendation Shelf item for each offer you promote. Each item gets the offer’s cloaked link, so clicks are counted and the button hides itself if the offer stops paying.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
 
 			<?php self::results(); ?>
 
@@ -121,7 +121,7 @@ final class ImportPage {
 				$ready = 'warriorplus' === $tab ? self::warriorPlus() : self::jvzoo();
 				if ( $ready ) {
 					self::options();
-					submit_button( __( 'Create items', 'pickshelf-affiliate-tools' ) );
+					submit_button( __( 'Create items', 'bignall-recommendation-shelf-affiliate-tools' ) );
 				}
 				?>
 			</form>
@@ -133,7 +133,7 @@ final class ImportPage {
 	private static function warriorPlus(): bool {
 		$source = Cloak::source( 'warriorplus' );
 		if ( ! $source || ! $source->canListOffers() ) {
-			echo '<p>' . wp_kses_post( sprintf( /* translators: %s: settings URL */ __( 'Add your WarriorPlus API key in <a href="%s">Offer Links → Settings</a> first, then come back here.', 'pickshelf-affiliate-tools' ), esc_url( Cloak::settingsUrl() ) ) ) . '</p>';
+			echo '<p>' . wp_kses_post( sprintf( /* translators: %s: settings URL */ __( 'Add your WarriorPlus API key in <a href="%s">Offer Links → Settings</a> first, then come back here.', 'bignall-recommendation-shelf-affiliate-tools' ), esc_url( Cloak::settingsUrl() ) ) ) . '</p>';
 			return false;
 		}
 		$fresh  = isset( $_GET['refresh'] ); // phpcs:ignore WordPress.Security.NonceVerification
@@ -150,26 +150,26 @@ final class ImportPage {
 		?>
 		<p>
 			<?php if ( $all ) : ?>
-				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus' ) ) ); ?>"><?php esc_html_e( 'Show approved offers only', 'pickshelf-affiliate-tools' ); ?></a>
+				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus' ) ) ); ?>"><?php esc_html_e( 'Show approved offers only', 'bignall-recommendation-shelf-affiliate-tools' ); ?></a>
 			<?php else : ?>
-				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'all' => 1 ) ) ); ?>"><?php esc_html_e( 'Show all offers, including ones you’re not approved for', 'pickshelf-affiliate-tools' ); ?></a>
+				<a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'all' => 1 ) ) ); ?>"><?php esc_html_e( 'Show all offers, including ones you’re not approved for', 'bignall-recommendation-shelf-affiliate-tools' ); ?></a>
 			<?php endif; ?>
-			· <a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'refresh' => 1 ) + ( $all ? array( 'all' => 1 ) : array() ) ) ); ?>"><?php esc_html_e( 'Refresh from WarriorPlus', 'pickshelf-affiliate-tools' ); ?></a>
+			· <a href="<?php echo esc_url( self::url( array( 'tab' => 'warriorplus', 'refresh' => 1 ) + ( $all ? array( 'all' => 1 ) : array() ) ) ); ?>"><?php esc_html_e( 'Refresh from WarriorPlus', 'bignall-recommendation-shelf-affiliate-tools' ); ?></a>
 		</p>
 		<?php
 		if ( ! $offers ) {
-			echo '<p>' . esc_html__( 'No offers to show.', 'pickshelf-affiliate-tools' ) . '</p>';
+			echo '<p>' . esc_html__( 'No offers to show.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 			return false;
 		}
 		?>
 		<table class="widefat striped">
 			<thead>
 				<tr>
-					<td class="check-column"><input type="checkbox" id="wtbp-all" aria-label="<?php esc_attr_e( 'Select all', 'pickshelf-affiliate-tools' ); ?>" onclick="document.querySelectorAll('.wtbp-offer').forEach(c=>{if(!c.disabled)c.checked=this.checked})" /></td>
-					<th><?php esc_html_e( 'Offer', 'pickshelf-affiliate-tools' ); ?></th>
-					<th><?php esc_html_e( 'Vendor', 'pickshelf-affiliate-tools' ); ?></th>
-					<th><?php esc_html_e( 'Your status', 'pickshelf-affiliate-tools' ); ?></th>
-					<th><?php esc_html_e( 'Item', 'pickshelf-affiliate-tools' ); ?></th>
+					<td class="check-column"><input type="checkbox" id="wtbp-all" aria-label="<?php esc_attr_e( 'Select all', 'bignall-recommendation-shelf-affiliate-tools' ); ?>" onclick="document.querySelectorAll('.wtbp-offer').forEach(c=>{if(!c.disabled)c.checked=this.checked})" /></td>
+					<th><?php esc_html_e( 'Offer', 'bignall-recommendation-shelf-affiliate-tools' ); ?></th>
+					<th><?php esc_html_e( 'Vendor', 'bignall-recommendation-shelf-affiliate-tools' ); ?></th>
+					<th><?php esc_html_e( 'Your status', 'bignall-recommendation-shelf-affiliate-tools' ); ?></th>
+					<th><?php esc_html_e( 'Item', 'bignall-recommendation-shelf-affiliate-tools' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -188,7 +188,7 @@ final class ImportPage {
 						<?php if ( $item_id ) : ?>
 							<a href="<?php echo esc_url( (string) get_edit_post_link( $item_id ) ); ?>"><?php echo esc_html( get_the_title( $item_id ) ); ?></a>
 						<?php elseif ( ! $offer->isPromotable() ) : ?>
-							<?php esc_html_e( 'Not approved yet', 'pickshelf-affiliate-tools' ); ?>
+							<?php esc_html_e( 'Not approved yet', 'bignall-recommendation-shelf-affiliate-tools' ); ?>
 						<?php else : ?>
 							—
 						<?php endif; ?>
@@ -203,8 +203,8 @@ final class ImportPage {
 
 	private static function jvzoo(): bool {
 		?>
-		<p><?php esc_html_e( 'Paste your JVZoo affiliate links, one per line, as “Product name | link” or just the link (JVZoo product names are filled in for you). WarriorPlus links work here too.', 'pickshelf-affiliate-tools' ); ?></p>
-		<p><label class="screen-reader-text" for="wtbp-links"><?php esc_html_e( 'Affiliate links', 'pickshelf-affiliate-tools' ); ?></label>
+		<p><?php esc_html_e( 'Paste your JVZoo affiliate links, one per line, as “Product name | link” or just the link (JVZoo product names are filled in for you). WarriorPlus links work here too.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
+		<p><label class="screen-reader-text" for="wtbp-links"><?php esc_html_e( 'Affiliate links', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 		<textarea id="wtbp-links" name="links" rows="8" class="large-text code" placeholder="https://www.jvzoo.com/c/12345/67890"></textarea></p>
 		<?php
 		return true;
@@ -221,10 +221,10 @@ final class ImportPage {
 		?>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><label for="wtbp-category"><?php esc_html_e( 'Category', 'pickshelf-affiliate-tools' ); ?></label></th>
+				<th scope="row"><label for="wtbp-category"><?php esc_html_e( 'Category', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label></th>
 				<td>
 					<select id="wtbp-category" name="category">
-						<option value="0"><?php esc_html_e( '— none —', 'pickshelf-affiliate-tools' ); ?></option>
+						<option value="0"><?php esc_html_e( '— none —', 'bignall-recommendation-shelf-affiliate-tools' ); ?></option>
 						<?php foreach ( is_array( $terms ) ? $terms : array() as $term ) : ?>
 							<option value="<?php echo esc_attr( (string) $term->term_id ); ?>"><?php echo esc_html( $term->name ); ?></option>
 						<?php endforeach; ?>
@@ -232,11 +232,11 @@ final class ImportPage {
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><?php esc_html_e( 'New items', 'pickshelf-affiliate-tools' ); ?></th>
+				<th scope="row"><?php esc_html_e( 'New items', 'bignall-recommendation-shelf-affiliate-tools' ); ?></th>
 				<td>
-					<label><input type="radio" name="status" value="draft" <?php checked( 'draft', $status ); ?> /> <?php esc_html_e( 'Drafts', 'pickshelf-affiliate-tools' ); ?></label>
+					<label><input type="radio" name="status" value="draft" <?php checked( 'draft', $status ); ?> /> <?php esc_html_e( 'Drafts', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 					&nbsp;
-					<label><input type="radio" name="status" value="publish" <?php checked( 'publish', $status ); ?> /> <?php esc_html_e( 'Published', 'pickshelf-affiliate-tools' ); ?></label>
+					<label><input type="radio" name="status" value="publish" <?php checked( 'publish', $status ); ?> /> <?php esc_html_e( 'Published', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 				</td>
 			</tr>
 		</table>
@@ -260,16 +260,16 @@ final class ImportPage {
 			return;
 		}
 		$labels = array(
-			'created' => __( 'Item created', 'pickshelf-affiliate-tools' ),
-			'exists'  => __( 'Already had an item', 'pickshelf-affiliate-tools' ),
-			'error'   => __( 'Not imported', 'pickshelf-affiliate-tools' ),
+			'created' => __( 'Item created', 'bignall-recommendation-shelf-affiliate-tools' ),
+			'exists'  => __( 'Already had an item', 'bignall-recommendation-shelf-affiliate-tools' ),
+			'error'   => __( 'Not imported', 'bignall-recommendation-shelf-affiliate-tools' ),
 		);
 		foreach ( $data['errors'] as $error ) {
 			echo '<div class="notice notice-error"><p>' . esc_html( $error ) . '</p></div>';
 		}
 		if ( ! $data['results'] ) {
 			if ( ! $data['errors'] ) {
-				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Nothing was selected.', 'pickshelf-affiliate-tools' ) . '</p></div>';
+				echo '<div class="notice notice-warning"><p>' . esc_html__( 'Nothing was selected.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p></div>';
 			}
 			return;
 		}

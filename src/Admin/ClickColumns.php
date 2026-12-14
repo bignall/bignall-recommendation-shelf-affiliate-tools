@@ -1,17 +1,17 @@
 <?php
 /**
- * "Clicks (30 days)" on the PickShelf items list, sortable by nothing but readable at a
+ * "Clicks (30 days)" on the Recommendation Shelf items list, sortable by nothing but readable at a
  * glance. Items with no cloaked links show a dash.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools\Admin;
+namespace BignallRSAffiliateTools\Admin;
 
-use PickShelf\Items;
-use PickShelfAffiliateTools\Stats;
+use BignallRS\Items;
+use BignallRSAffiliateTools\Stats;
 
 final class ClickColumns {
 
@@ -25,12 +25,12 @@ final class ClickColumns {
 		$new = array();
 		foreach ( $cols as $key => $label ) {
 			$new[ $key ] = $label;
-			if ( 'pickshelf_sources' === $key ) {
-				$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'pickshelf-affiliate-tools' );
+			if ( 'bignall_rs_sources' === $key ) {
+				$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'bignall-recommendation-shelf-affiliate-tools' );
 			}
 		}
 		if ( ! isset( $new['wtbp_clicks'] ) ) {
-			$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'pickshelf-affiliate-tools' );
+			$new['wtbp_clicks'] = __( 'Clicks (30 days)', 'bignall-recommendation-shelf-affiliate-tools' );
 		}
 		return $new;
 	}
@@ -41,7 +41,7 @@ final class ClickColumns {
 		}
 		$total = Stats::itemTotal( $post_id );
 		if ( null === $total ) {
-			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'No cloaked links', 'pickshelf-affiliate-tools' ) . '</span>';
+			echo '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'No cloaked links', 'bignall-recommendation-shelf-affiliate-tools' ) . '</span>';
 			return;
 		}
 		echo esc_html( number_format_i18n( $total ) );

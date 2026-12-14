@@ -2,19 +2,19 @@
 /**
  * Click counts for each item and store, read from Offer Link Cloaker's click log.
  *
- * PickShelf sends clicks through a cloaked link as /go/<link>/<item slug>/, so the cloaker
+ * Recommendation Shelf sends clicks through a cloaked link as /go/<link>/<item slug>/, so the cloaker
  * logs the item's slug as the sub-ID. Counting by link and sub-ID gives the clicks for one
  * store on one item, even when several items share a cloaked link.
  *
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 declare(strict_types=1);
 
-namespace PickShelfAffiliateTools;
+namespace BignallRSAffiliateTools;
 
 use AffLinkCloaker\ClicksTable;
-use PickShelf\Items;
+use BignallRS\Items;
 
 final class Stats {
 

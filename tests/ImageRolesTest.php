@@ -1,10 +1,10 @@
 <?php
 /**
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 use PHPUnit\Framework\TestCase;
-use PickShelfAffiliateTools\ImageRoles;
+use BignallRSAffiliateTools\ImageRoles;
 
 final class ImageRolesTest extends TestCase {
 

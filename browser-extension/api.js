@@ -18,7 +18,7 @@ function wtbOriginPattern( url ) {
 }
 
 /**
- * Call PickShelf Affiliate Tools' REST API on the connected site.
+ * Call Recommendation Shelf Affiliate Tools' REST API on the connected site.
  *
  * @returns {Promise<object>} Parsed JSON; throws Error with a readable message on failure.
  */
@@ -56,7 +56,7 @@ async function wtbApi( path, { method = 'GET', body } = {}, settings ) {
 	}
 	if ( ! res.ok ) {
 		if ( res.status === 404 ) {
-			throw new Error( 'PickShelf Affiliate Tools (0.7.0 or newer) wasn\'t found on that site. Is it active?' );
+			throw new Error( 'Recommendation Shelf Affiliate Tools (0.7.0 or newer) wasn\'t found on that site. Is it active?' );
 		}
 		throw new Error( ( data && data.message ) || `The site answered with HTTP ${ res.status }.` );
 	}

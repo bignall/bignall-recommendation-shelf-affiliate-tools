@@ -1,6 +1,6 @@
 {
-	"name": "arbe/pickshelf-affiliate-tools",
-	"description": "Free add-on for PickShelf: Write with AI, WarriorPlus and JVZoo offer import, cloaking from the item screen, click counts and a weekly link check.",
+	"name": "arbe/bignall-recommendation-shelf-affiliate-tools",
+	"description": "Free add-on for Recommendation Shelf: Write with AI, WarriorPlus and JVZoo offer import, cloaking from the item screen, click counts and a weekly link check.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
@@ -12,14 +12,14 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"PickShelfAffiliateTools\\": "src/"
+			"BignallRSAffiliateTools\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "PickShelfAffiliateTools\\Vendor\\",
-			"classmap_prefix": "PickShelfAffiliateTools_Vendor_",
+			"namespace_prefix": "BignallRSAffiliateTools\\Vendor\\",
+			"classmap_prefix": "BignallRSAffiliateTools_Vendor_",
 			"packages": [
 				"bignall/wp-foundation"
 			],

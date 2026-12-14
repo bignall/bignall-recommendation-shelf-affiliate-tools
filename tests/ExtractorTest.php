@@ -1,10 +1,10 @@
 <?php
 /**
- * @package PickShelfAffiliateTools
+ * @package BignallRSAffiliateTools
  */
 
 use PHPUnit\Framework\TestCase;
-use PickShelfAffiliateTools\Extractor;
+use BignallRSAffiliateTools\Extractor;
 
 final class ExtractorTest extends TestCase {
 

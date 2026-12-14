@@ -1,8 +1,8 @@
 {
 	"manifest_version": 3,
-	"name": "PickShelf",
+	"name": "Recommendation Shelf",
 	"version": "0.3.0",
-	"description": "Take a product's title, description and images from any page and add it to your PickShelf WordPress site, or update an item you already have.",
+	"description": "Take a product's title, description and images from any page and add it to your Recommendation Shelf WordPress site, or update an item you already have.",
 	"permissions": [
 		"activeTab",
 		"scripting",
@@ -17,7 +17,7 @@
 		"service_worker": "background.js"
 	},
 	"action": {
-		"default_title": "PickShelf"
+		"default_title": "Recommendation Shelf"
 	},
 	"side_panel": {
 		"default_path": "panel.html"

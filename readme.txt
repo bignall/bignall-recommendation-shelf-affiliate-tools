@@ -1,35 +1,35 @@
-=== PickShelf Affiliate Tools ===
+=== Bignall Recommendation Shelf Affiliate Tools ===
 Contributors: bignall
-Tags: affiliate, warriorplus, jvzoo, ai writing, pickshelf
+Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Free add-on for PickShelf: write items with AI, import WarriorPlus and JVZoo offers, cloak links and count clicks.
+Free add-on for Recommendation Shelf: write items with AI, import WarriorPlus and JVZoo offers, cloak links and count clicks.
 
 == Description ==
 
-Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, with every feature included. Needs [PickShelf](https://rbcreativesolutions.net/pickshelf/) 0.15.0 or newer and [Offer Link Cloaker](https://rbcreativesolutions.net/offer-link-cloaker/), both free. If it saves you time, you can support its development: https://rbcreativesolutions.net/support/?plugin=pickshelf-affiliate-tools
+Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, with every feature included. Needs [Recommendation Shelf](https://rbcreativesolutions.net/bignall-recommendation-shelf/) 0.15.0 or newer and [Offer Link Cloaker](https://rbcreativesolutions.net/offer-link-cloaker/), both free. If it saves you time, you can support its development: https://rbcreativesolutions.net/support/?plugin=bignall-recommendation-shelf-affiliate-tools
 
-* **Write with AI**: a button in the item editor's Social posts tab (and a bulk action in the Items list) that writes the short description, longer notes and social posts with Claude. It starts from what the item already says and reads the store or sales page when that isn't enough, in its own words, without prices or ratings. It can suggest the product image from a non-Amazon sales page. A "Product page for AI" field covers links that go through a bot check (WarriorPlus). The button only fills the form; bulk writing works in the background and marks items "Needs review". Needs your own Anthropic API key (PickShelf → AI Writing, or the WTBP_ANTHROPIC_API_KEY constant).
-* **Import Offers** (PickShelf → Import Offers): tick your approved WarriorPlus offers, or paste JVZoo links, and get one PickShelf item per offer. Each item uses the offer's cloaked /go/ link, so clicks are counted and the buy button hides itself if you're paused or banned, or the offer ends. Importing the same offer again finds the item you already have. WarriorPlus and JVZoo are added to your link sources the first time they're needed.
-* **Cloak this link**: tick it under any pasted link in the item editor and saving makes a cloaked link for it (or reuses one you already have). Not offered for Amazon unless you switch it on under PickShelf → Affiliate Tools, because Amazon's rules require that people can tell a link goes to Amazon.
+* **Write with AI**: a button in the item editor's Social posts tab (and a bulk action in the Items list) that writes the short description, longer notes and social posts with Claude. It starts from what the item already says and reads the store or sales page when that isn't enough, in its own words, without prices or ratings. It can suggest the product image from a non-Amazon sales page. A "Product page for AI" field covers links that go through a bot check (WarriorPlus). The button only fills the form; bulk writing works in the background and marks items "Needs review". Needs your own Anthropic API key (Recommendation Shelf → AI Writing, or the WTBP_ANTHROPIC_API_KEY constant).
+* **Import Offers** (Recommendation Shelf → Import Offers): tick your approved WarriorPlus offers, or paste JVZoo links, and get one Recommendation Shelf item per offer. Each item uses the offer's cloaked /go/ link, so clicks are counted and the buy button hides itself if you're paused or banned, or the offer ends. Importing the same offer again finds the item you already have. WarriorPlus and JVZoo are added to your link sources the first time they're needed.
+* **Cloak this link**: tick it under any pasted link in the item editor and saving makes a cloaked link for it (or reuses one you already have). Not offered for Amazon unless you switch it on under Recommendation Shelf → Affiliate Tools, because Amazon's rules require that people can tell a link goes to Amazon.
 * **Clicks**: each cloaked link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Offer Link Cloaker's click log, using the item as the sub-ID, so a link shared by several items is counted per item.
-* **Weekly link check**: an email listing buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under PickShelf → Affiliate Tools.
-* **Image roles**: give an item any number of images in its Images box, drag them into order, and tick what each one is for: Primary (the featured image), or roles you add under PickShelf → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
+* **Weekly link check**: an email listing buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under Recommendation Shelf → Affiliate Tools.
+* **Image roles**: give an item any number of images in its Images box, drag them into order, and tick what each one is for: Primary (the featured image), or roles you add under Recommendation Shelf → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
 * **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate links (or your cloaked links), categories and image roles. It can also update an item you already have. Your site copies the images into its Media Library. Connects with an Application Password.
 
-Items and links made with Affiliate Tools are ordinary PickShelf items and Offer Link Cloaker links, so they keep working if you remove it.
+Items and links made with Affiliate Tools are ordinary Recommendation Shelf items and Offer Link Cloaker links, so they keep working if you remove it.
 
 == Installation ==
 
-1. Install and activate PickShelf and Offer Link Cloaker.
+1. Install and activate Recommendation Shelf and Offer Link Cloaker.
 2. Install this plugin from Plugins → Add New, or upload the zip, and activate it.
-3. For Write with AI, add your Anthropic API key under PickShelf → AI Writing.
-4. For WarriorPlus offers, add your WarriorPlus API key under Offer Links → Settings, then use PickShelf → Import Offers.
+3. For Write with AI, add your Anthropic API key under Recommendation Shelf → AI Writing.
+4. For WarriorPlus offers, add your WarriorPlus API key under Offer Links → Settings, then use Recommendation Shelf → Import Offers.
 
 == Frequently Asked Questions ==
 
@@ -43,7 +43,7 @@ The plugin is free. Writing uses your own Anthropic API key, and Anthropic bills
 
 = I used Where to Buy Affiliate Tools or Where to Buy Pro. What do I do? =
 
-Install PickShelf and PickShelf Affiliate Tools. They turn off the old plugins and keep your settings, items and links. Then delete the old plugins.
+Install Recommendation Shelf and Recommendation Shelf Affiliate Tools. They turn off the old plugins and keep your settings, items and links. Then delete the old plugins.
 
 == External services ==
 
@@ -59,7 +59,7 @@ If you choose to register (free, optional, from the box on the plugin's screens)
     composer test
     bin/build-zip.sh          # release zip in dist/
 
-Releases: bump "Version:" in pickshelf-affiliate-tools.php and "Stable tag:" here, add release-notes/vX.Y.Z.md, commit, push a tag vX.Y.Z. The Release workflow builds the zip and publishes a GitHub release.
+Releases: bump "Version:" in bignall-recommendation-shelf-affiliate-tools.php and "Stable tag:" here, add release-notes/vX.Y.Z.md, commit, push a tag vX.Y.Z. The Release workflow builds the zip and publishes a GitHub release.
 
 == Upgrade Notice ==
 
@@ -67,7 +67,7 @@ Releases: bump "Version:" in pickshelf-affiliate-tools.php and "Stable tag:" her
 The browser extension can now update items you already have. Update the plugin before the extension (0.2.0).
 
 = 0.6.0 =
-Adds the PickShelf browser extension: add items from any product page.
+Adds the Recommendation Shelf browser extension: add items from any product page.
 
 = 0.5.0 =
 Items can have any number of images, each with roles such as Banner or Icon.
@@ -81,10 +81,10 @@ Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to
 == Changelog ==
 
 = 0.8.0 =
-* Now PickShelf Affiliate Tools, for PickShelf (formerly Where to Buy) 0.15.0. Installing it turns off Where to Buy Affiliate Tools and keeps all its settings.
+* Now Recommendation Shelf Affiliate Tools, for Recommendation Shelf (formerly Where to Buy) 0.15.0. Installing it turns off Where to Buy Affiliate Tools and keeps all its settings.
 * Write with AI sits in the item editor's Social posts tab.
 * The item data it saves (when AI last wrote, and the product page for AI) moves to its own wtbp_ names on update.
-* The AI filters are now `pickshelf_affiliate_tools_ai_base_url` and `pickshelf_affiliate_tools_ai_timeout`; the old names still work.
+* The AI filters are now `bignall_rs_affiliate_tools_ai_base_url` and `bignall_rs_affiliate_tools_ai_timeout`; the old names still work.
 * Built on WP Foundation 0.1.11.
 
 = 0.7.0 =
