@@ -1,3 +1,8 @@
+/* Classes that set display must not show a part marked hidden. */
+[hidden] {
+	display: none !important;
+}
+
 :root { --accent: #2271b1; --ok: #00701a; --err: #b32d2e; --warn: #996800; --muted: #646970; --line: #dcdcde; color-scheme: light; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1d2327; background: #fff; }
