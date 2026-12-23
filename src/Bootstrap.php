@@ -88,13 +88,16 @@ final class Bootstrap {
 	/**
 	 * Bignall Offer Links must be running. Its constant is only set once it has started, not
 	 * while it waits to take over from Offer Link Cloaker, its old name.
+	 *
+	 * The requirement messages aren't translated: they're checked before init, and loading
+	 * translations that early makes WordPress print a notice on sites that show debug messages,
+	 * which stops redirects such as /go/ links.
 	 */
 	public static function cloaker(): ?string {
 		if ( defined( 'BIGNALL_OL_FILE' ) ) {
 			return null;
 		}
-		/* translators: %s: plugin name */
-		return sprintf( __( 'The plugin "%s" must be installed and active.', 'bignall-recommendation-shelf-affiliate-tools' ), 'Bignall Offer Links' );
+		return 'The plugin "Bignall Offer Links" must be installed and active.';
 	}
 
 	/** Recommendation Shelf must be new enough to have the item editor and Social posts hooks Pro uses. */
@@ -106,7 +109,6 @@ final class Bootstrap {
 		if ( version_compare( $version, self::CORE_VERSION, '>=' ) ) {
 			return null;
 		}
-		/* translators: 1: required version, 2: installed version */
-		return sprintf( __( 'Recommendation Shelf Affiliate Tools needs Recommendation Shelf %1$s or newer (you have %2$s).', 'bignall-recommendation-shelf-affiliate-tools' ), self::CORE_VERSION, $version );
+		return sprintf( 'Recommendation Shelf Affiliate Tools needs Recommendation Shelf %1$s or newer (you have %2$s).', self::CORE_VERSION, $version );
 	}
 }

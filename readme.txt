@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.9.0
+Stable tag: 0.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.9.1 =
+* Fixed: when Recommendation Shelf or Bignall Offer Links was missing or too old, sites that show debug messages printed a notice on every page, which stopped cloaked links from redirecting.
 
 = 0.9.0 =
 * Needs Bignall Offer Links 0.7.0 or newer, the new name of Offer Link Cloaker, and Recommendation Shelf 0.16.1 or newer. Update Recommendation Shelf first, then install Bignall Offer Links, then update this add-on. Your items, links and click counts stay as they are.
