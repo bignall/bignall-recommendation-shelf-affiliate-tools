@@ -1,6 +1,6 @@
 <?php
 /**
- * Click counts for each item and store, read from Offer Link Cloaker's click log.
+ * Click counts for each item and store, read from Bignall Offer Links' click log.
  *
  * Recommendation Shelf sends clicks through a cloaked link as /go/<link>/<item slug>/, so the cloaker
  * logs the item's slug as the sub-ID. Counting by link and sub-ID gives the clicks for one
@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace BignallRSAffiliateTools;
 
-use AffLinkCloaker\ClicksTable;
+use BignallOL\ClicksTable;
 use BignallRS\Items;
 
 final class Stats {

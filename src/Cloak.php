@@ -1,6 +1,6 @@
 <?php
 /**
- * Everything Pro asks of Offer Link Cloaker, in one place, so a change on the cloaker's
+ * Everything Pro asks of Bignall Offer Links, in one place, so a change on the cloaker's
  * side only needs fixing here.
  *
  * @package BignallRSAffiliateTools
@@ -10,12 +10,12 @@ declare(strict_types=1);
 
 namespace BignallRSAffiliateTools;
 
-use AffLinkCloaker\App as CloakerApp;
-use AffLinkCloaker\Importer;
-use AffLinkCloaker\Links;
-use AffLinkCloaker\Sources\Offer;
-use AffLinkCloaker\Sources\Source;
-use AffLinkCloaker\Sources\SourceRegistry;
+use BignallOL\App as CloakerApp;
+use BignallOL\Importer;
+use BignallOL\Links;
+use BignallOL\Sources\Offer;
+use BignallOL\Sources\Source;
+use BignallOL\Sources\SourceRegistry;
 use WP_Error;
 
 final class Cloak {
@@ -79,6 +79,6 @@ final class Cloak {
 	}
 
 	public static function settingsUrl(): string {
-		return admin_url( 'edit.php?post_type=' . Links::POST_TYPE . '&page=alc-settings' );
+		return admin_url( 'edit.php?post_type=' . Links::POST_TYPE . '&page=bignall-ol-settings' );
 	}
 }

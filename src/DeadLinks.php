@@ -123,7 +123,7 @@ final class DeadLinks {
 			$lines[] = '  ' . __( 'Edit:', 'bignall-recommendation-shelf-affiliate-tools' ) . ' ' . admin_url( 'post.php?post=' . $item_id . '&action=edit' );
 			$lines[] = '';
 		}
-		$lines[] = __( 'Paused or banned offers come back by themselves if the network approves you again; Offer Link Cloaker checks twice a day.', 'bignall-recommendation-shelf-affiliate-tools' );
+		$lines[] = __( 'Paused or banned offers come back by themselves if the network approves you again; Bignall Offer Links checks twice a day.', 'bignall-recommendation-shelf-affiliate-tools' );
 		$lines[] = __( 'Turn this email off in Recommendation Shelf → Affiliate Tools.', 'bignall-recommendation-shelf-affiliate-tools' ) . ' ' . admin_url( 'edit.php?post_type=bignall_rs_item&page=' . Admin\SettingsPage::SLUG );
 		return implode( "\n", $lines ) . "\n";
 	}

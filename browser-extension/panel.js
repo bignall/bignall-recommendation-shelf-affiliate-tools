@@ -432,7 +432,7 @@ async function searchLinks() {
 	}
 	list.replaceChildren();
 	if ( ! links.length ) {
-		list.append( el( 'li', { class: 'hint', text: setup.cloaker ? 'No cloaked links found.' : 'Offer Link Cloaker isn’t active on your site.' } ) );
+		list.append( el( 'li', { class: 'hint', text: setup.cloaker ? 'No cloaked links found.' : 'Bignall Offer Links isn’t active on your site.' } ) );
 	}
 	for ( const link of links ) {
 		list.append( el( 'li', {}, [

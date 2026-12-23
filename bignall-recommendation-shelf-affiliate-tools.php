@@ -3,10 +3,10 @@
  * Plugin Name:       Bignall Recommendation Shelf Affiliate Tools
  * Plugin URI:        https://rbcreativesolutions.net/bignall-recommendation-shelf-affiliate-tools/
  * Description:       Writes item descriptions and social posts with AI, turns your WarriorPlus and JVZoo offers into Recommendation Shelf items, cloaks links from the item screen, shows clicks for each item and link, and emails you about links that stopped paying.
- * Version:           0.8.0
+ * Version:           0.9.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
- * Requires Plugins:  bignall-recommendation-shelf, offer-link-cloaker
+ * Requires Plugins:  bignall-recommendation-shelf, bignall-offer-links
  * Author:            RB Creative Solutions
  * Author URI:        https://rbcreativesolutions.net/
  * License:           GPL-2.0-or-later

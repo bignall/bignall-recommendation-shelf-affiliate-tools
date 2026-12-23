@@ -1,7 +1,7 @@
 <?php
 /**
  * Recommendation Shelf → Import Offers: make items from your WarriorPlus offers (listed from the
- * WarriorPlus API through Offer Link Cloaker) or from pasted JVZoo links.
+ * WarriorPlus API through Bignall Offer Links) or from pasted JVZoo links.
  *
  * @package BignallRSAffiliateTools
  */
@@ -10,8 +10,8 @@ declare(strict_types=1);
 
 namespace BignallRSAffiliateTools\Admin;
 
-use AffLinkCloaker\Importer;
-use AffLinkCloaker\Sources\Offer;
+use BignallOL\Importer;
+use BignallOL\Sources\Offer;
 use BignallRS\Items;
 use BignallRSAffiliateTools\Cloak;
 use BignallRSAffiliateTools\OfferImport;
@@ -245,7 +245,7 @@ final class ImportPage {
 
 	/** The item made earlier for this offer's cloaked link, without creating anything. */
 	private static function existingItem( Offer $offer ): int {
-		$link_id = \AffLinkCloaker\Links::findExisting( $offer->source, $offer->offerId, $offer->affiliateUrl );
+		$link_id = \BignallOL\Links::findExisting( $offer->source, $offer->offerId, $offer->affiliateUrl );
 		return $link_id ? OfferImport::itemFor( $link_id ) : 0;
 	}
 

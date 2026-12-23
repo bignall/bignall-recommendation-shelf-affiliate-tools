@@ -11,7 +11,7 @@ declare(strict_types=1);
 
 namespace BignallRSAffiliateTools;
 
-use AffLinkCloaker\Links;
+use BignallOL\Links;
 use BignallRS\Items;
 use BignallRS\Stores;
 use BignallRSAffiliateTools\Ai\Apply;

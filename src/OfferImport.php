@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace BignallRSAffiliateTools;
 
-use AffLinkCloaker\Sources\Offer;
+use BignallOL\Sources\Offer;
 use BignallRS\Items;
 use WP_Error;
 

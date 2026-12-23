@@ -19,7 +19,7 @@ final class Bootstrap {
 
 	public const PREFIX       = 'wtbp';
 	public const CORE         = 'bignall-recommendation-shelf/bignall-recommendation-shelf.php';
-	public const CORE_VERSION = '0.15.0';
+	public const CORE_VERSION = '0.16.1';
 
 	public const SUPPORT_URL  = 'https://rbcreativesolutions.net/support/';
 	public const PRIVACY_URL  = 'https://rbcreativesolutions.net/privacy-policy/';
@@ -86,15 +86,15 @@ final class Bootstrap {
 	}
 
 	/**
-	 * Offer Link Cloaker must be active. Checked by its constant rather than its folder, so it
-	 * works from either folder: offer-link-cloaker, or aff-link-cloaker from before the rename.
+	 * Bignall Offer Links must be running. Its constant is only set once it has started, not
+	 * while it waits to take over from Offer Link Cloaker, its old name.
 	 */
 	public static function cloaker(): ?string {
-		if ( defined( 'ALC_FILE' ) ) {
+		if ( defined( 'BIGNALL_OL_FILE' ) ) {
 			return null;
 		}
 		/* translators: %s: plugin name */
-		return sprintf( __( 'The plugin "%s" must be installed and active.', 'bignall-recommendation-shelf-affiliate-tools' ), 'Offer Link Cloaker' );
+		return sprintf( __( 'The plugin "%s" must be installed and active.', 'bignall-recommendation-shelf-affiliate-tools' ), 'Bignall Offer Links' );
 	}
 
 	/** Recommendation Shelf must be new enough to have the item editor and Social posts hooks Pro uses. */

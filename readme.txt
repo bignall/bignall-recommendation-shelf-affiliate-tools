@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.8.0
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,21 +12,21 @@ Free add-on for Recommendation Shelf: write items with AI, import WarriorPlus an
 
 == Description ==
 
-Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, with every feature included. Needs [Recommendation Shelf](https://rbcreativesolutions.net/bignall-recommendation-shelf/) 0.15.0 or newer and [Offer Link Cloaker](https://rbcreativesolutions.net/offer-link-cloaker/), both free. If it saves you time, you can support its development: https://rbcreativesolutions.net/support/?plugin=bignall-recommendation-shelf-affiliate-tools
+Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, with every feature included. Needs [Recommendation Shelf](https://rbcreativesolutions.net/bignall-recommendation-shelf/) 0.16.1 or newer and [Bignall Offer Links](https://rbcreativesolutions.net/bignall-offer-links/) 0.7.0, both free. If it saves you time, you can support its development: https://rbcreativesolutions.net/support/?plugin=bignall-recommendation-shelf-affiliate-tools
 
 * **Write with AI**: a button in the item editor's Social posts tab (and a bulk action in the Items list) that writes the short description, longer notes and social posts with Claude. It starts from what the item already says and reads the store or sales page when that isn't enough, in its own words, without prices or ratings. It can suggest the product image from a non-Amazon sales page. A "Product page for AI" field covers links that go through a bot check (WarriorPlus). The button only fills the form; bulk writing works in the background and marks items "Needs review". Needs your own Anthropic API key (Recommendation Shelf → AI Writing, or the WTBP_ANTHROPIC_API_KEY constant).
 * **Import Offers** (Recommendation Shelf → Import Offers): tick your approved WarriorPlus offers, or paste JVZoo links, and get one Recommendation Shelf item per offer. Each item uses the offer's cloaked /go/ link, so clicks are counted and the buy button hides itself if you're paused or banned, or the offer ends. Importing the same offer again finds the item you already have. WarriorPlus and JVZoo are added to your link sources the first time they're needed.
 * **Cloak this link**: tick it under any pasted link in the item editor and saving makes a cloaked link for it (or reuses one you already have). Not offered for Amazon unless you switch it on under Recommendation Shelf → Affiliate Tools, because Amazon's rules require that people can tell a link goes to Amazon.
-* **Clicks**: each cloaked link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Offer Link Cloaker's click log, using the item as the sub-ID, so a link shared by several items is counted per item.
+* **Clicks**: each cloaked link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Bignall Offer Links' click log, using the item as the sub-ID, so a link shared by several items is counted per item.
 * **Weekly link check**: an email listing buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under Recommendation Shelf → Affiliate Tools.
 * **Image roles**: give an item any number of images in its Images box, drag them into order, and tick what each one is for: Primary (the featured image), or roles you add under Recommendation Shelf → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
 * **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate links (or your cloaked links), categories and image roles. It can also update an item you already have. Your site copies the images into its Media Library. Connects with an Application Password.
 
-Items and links made with Affiliate Tools are ordinary Recommendation Shelf items and Offer Link Cloaker links, so they keep working if you remove it.
+Items and links made with Affiliate Tools are ordinary Recommendation Shelf items and Bignall Offer Links links, so they keep working if you remove it.
 
 == Installation ==
 
-1. Install and activate Recommendation Shelf and Offer Link Cloaker.
+1. Install and activate Recommendation Shelf and Bignall Offer Links.
 2. Install this plugin from Plugins → Add New, or upload the zip, and activate it.
 3. For Write with AI, add your Anthropic API key under Recommendation Shelf → AI Writing.
 4. For WarriorPlus offers, add your WarriorPlus API key under Offer Links → Settings, then use Recommendation Shelf → Import Offers.
@@ -79,6 +79,9 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.9.0 =
+* Needs Bignall Offer Links 0.7.0 or newer, the new name of Offer Link Cloaker, and Recommendation Shelf 0.16.1 or newer. Update Recommendation Shelf first, then install Bignall Offer Links, then update this add-on. Your items, links and click counts stay as they are.
 
 = 0.8.0 =
 * Now Recommendation Shelf Affiliate Tools, for Recommendation Shelf (formerly Where to Buy) 0.15.0. Installing it turns off Where to Buy Affiliate Tools and keeps all its settings.
