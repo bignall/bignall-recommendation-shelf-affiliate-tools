@@ -39,10 +39,11 @@ final class AiSettingsPage {
 			'',
 			static function (): void {
 				echo '<p>' . esc_html__( 'On each item, “Write with AI” fills in the short description, full description and social posts. Claude starts from what the item already says and reads the store or sales page when that isn’t enough. It writes in its own words, without prices or ratings. The editor button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
+				echo '<p>' . esc_html__( 'The Review tab has its own “Write with AI”. It builds on the thoughts you’ve written there, and reads up to five of the other reviews you’ve linked to for background.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 				echo '<p class="description">' . wp_kses_post(
 					sprintf(
 						/* translators: %s: Anthropic link. */
-						__( 'This sends the item’s title, text and store links to Anthropic’s API, and Claude may visit the store page. See <a href="%s">Anthropic’s privacy policy</a>. Each item costs a few cents at most.', 'bignall-recommendation-shelf-affiliate-tools' ),
+						__( 'This sends the item’s title, text and store links (and, for a review, your thoughts and your links to other reviews with their notes) to Anthropic’s API, and Claude may visit those pages. See <a href="%s">Anthropic’s privacy policy</a>. Each item usually costs a few cents; a review that reads several long pages costs more.', 'bignall-recommendation-shelf-affiliate-tools' ),
 						'https://www.anthropic.com/legal/privacy'
 					)
 				) . '</p>';

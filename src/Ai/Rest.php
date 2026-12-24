@@ -1,7 +1,7 @@
 <?php
 /**
- * REST routes for the item editor: write with AI (returns text, saves nothing) and use the
- * suggested product image as the item's photo.
+ * REST routes for the item editor: write with AI, for the item or its review (returns text, saves
+ * nothing), and use the suggested product image as the item's photo.
  *
  * @package BignallRSAffiliateTools
  */
@@ -11,6 +11,7 @@ declare(strict_types=1);
 namespace BignallRSAffiliateTools\Ai;
 
 use BignallRS\Items;
+use BignallRS\Reviews;
 
 final class Rest {
 
@@ -37,6 +38,31 @@ final class Rest {
 				'args'                => array( 'item' => $item ),
 			)
 		);
+		// Recommendation Shelf before 0.18.0 has no Other reviews field.
+		if ( method_exists( Reviews::class, 'parseLinks' ) ) {
+			register_rest_route(
+				self::NS,
+				'/ai/review',
+				array(
+					'methods'             => 'POST',
+					'callback'            => array( self::class, 'review' ),
+					'permission_callback' => $can,
+					'args'                => array(
+						'item'   => $item,
+						// What's in the fields now, saved or not.
+						'review' => array(
+							'type'              => 'string',
+							'default'           => '',
+							'sanitize_callback' => static fn ( $v ): string => wp_kses_post( (string) $v ),
+						),
+						'links'  => array(
+							'type'    => 'string',
+							'default' => '',
+						),
+					),
+				)
+			);
+		}
 		register_rest_route(
 			self::NS,
 			'/ai/image',
@@ -63,6 +89,15 @@ final class Rest {
 			return $result;
 		}
 		$result['notes_html'] = Apply::paragraphs( $result['notes'] );
+		return rest_ensure_response( $result );
+	}
+
+	public static function review( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
+		$result = ReviewWriter::write( (int) $request['item'], (string) $request['review'], (string) $request['links'] );
+		if ( is_wp_error( $result ) ) {
+			$result->add_data( array( 'status' => 400 ) );
+			return $result;
+		}
 		return rest_ensure_response( $result );
 	}
 

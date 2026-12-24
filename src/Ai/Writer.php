@@ -46,10 +46,9 @@ final class Writer {
 			set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- reading a page and writing can take a minute or two.
 		}
 
-		$facts    = self::facts( $post );
-		$model    = (string) Settings::get( 'model' );
-		$tools    = array();
-		$pages    = array_values( array_filter( array_column( $facts['stores'], 'page' ) ) );
+		$facts = self::facts( $post );
+		$tools = array();
+		$pages = array_values( array_filter( array_column( $facts['stores'], 'page' ) ) );
 		if ( Settings::get( 'fetch_pages' ) && $pages ) {
 			$tools[] = array(
 				'type'               => 'web_fetch_20260209',
@@ -58,82 +57,12 @@ final class Writer {
 				'max_content_tokens' => 30000,
 			);
 		}
-		$messages = array(
-			array(
-				'role'    => 'user',
-				'content' => self::userPrompt( $facts, (bool) $tools ),
-			),
-		);
-
-		try {
-			$turns = 0;
-			do {
-				$args = array(
-					'model'         => $model,
-					'max_tokens'    => 16000,
-					'system'        => self::systemPrompt(),
-					'messages'      => $messages,
-					'output_config' => array(
-						'effort' => (string) Settings::get( 'effort' ),
-						'format' => array(
-							'type'   => 'json_schema',
-							'schema' => self::schema(),
-						),
-					),
-				);
-				// Server-side fallbacks retry a declined request on another model. Haiku has none.
-				if ( 'claude-haiku-5-5' !== $model ) {
-					$args['fallbacks'] = 'default';
-				}
-				if ( $tools ) {
-					$args['tools'] = $tools;
-				}
-				$message = Api::messages( $args, array( 'server-side-fallback-2026-07-01' ), 2 );
-				if ( 'pause_turn' !== ( $message['stop_reason'] ?? '' ) ) {
-					break;
-				}
-				// The server paused a long tool loop: send the turn back and it carries on.
-				$messages = array(
-					$messages[0],
-					array(
-						'role'    => 'assistant',
-						'content' => self::resendable( (array) ( $message['content'] ?? array() ) ),
-					),
-				);
-			} while ( ++$turns <= self::MAX_CONTINUATIONS );
-		} catch ( ApiException $e ) {
-			return self::fail( $item_id, self::apiError( $e ) );
-		} catch ( \Throwable $e ) {
-			/* translators: %s: error message. */
-			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_error', sprintf( __( 'Writing failed: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $e->getMessage() ) ) );
+		$answer = self::ask( $item_id, self::systemPrompt(), self::userPrompt( $facts, (bool) $tools ), self::schema(), $tools );
+		if ( is_wp_error( $answer ) ) {
+			return $answer;
 		}
-
-		$stop = (string) ( $message['stop_reason'] ?? '' );
-		if ( 'refusal' === $stop ) {
-			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_refusal', __( 'Claude declined to write about this item.', 'bignall-recommendation-shelf-affiliate-tools' ) ) );
-		}
-
-		$json      = '';
-		$used      = $model;
-		$read_page = false;
-		foreach ( (array) ( $message['content'] ?? array() ) as $block ) {
-			$type = is_array( $block ) ? (string) ( $block['type'] ?? '' ) : '';
-			if ( 'text' === $type ) {
-				$json .= (string) ( $block['text'] ?? '' );
-			} elseif ( 'fallback' === $type ) {
-				$used = (string) ( $block['to']['model'] ?? $used );
-			} elseif ( 'web_fetch_tool_result' === $type ) {
-				$read_page = true;
-			}
-		}
-		// After a pause the final turn holds only the answer; tool results came in earlier turns.
-		$read_page = $read_page || $turns > 0;
-		$data      = json_decode( $json, true );
-		if ( ! is_array( $data ) || ! isset( $data['social_short'] ) ) {
-			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'bignall-recommendation-shelf-affiliate-tools' ) : __( 'The answer wasn’t in the expected format.', 'bignall-recommendation-shelf-affiliate-tools' );
-			/* translators: %s: reason. */
-			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_format', sprintf( __( 'Writing failed: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $why ) ) );
-		}
+		$data = $answer['data'];
+		$used = $answer['model'];
 
 		$image = esc_url_raw( trim( (string) ( $data['image_url'] ?? '' ) ), array( 'https' ) );
 		if ( '' !== $image && ( ! Settings::get( 'auto_image' ) || self::isAmazon( $image ) || ! Items::isUrl( $image ) ) ) {
@@ -146,12 +75,107 @@ final class Writer {
 			'social_long'  => trim( sanitize_textarea_field( (string) ( $data['social_long'] ?? '' ) ) ),
 			'hashtags'     => Social::parseTags( implode( ' ', array_map( 'strval', (array) ( $data['hashtags'] ?? array() ) ) ) ),
 			'image_url'    => $image,
-			'read_page'    => $read_page,
+			'read_page'    => $answer['pages'] > 0,
 			'comment'      => trim( sanitize_textarea_field( (string) ( $data['comment'] ?? '' ) ) ),
 			'model'        => $used,
 		);
 		self::log( $item_id, true, $result['read_page'] ? __( 'Read the store page', 'bignall-recommendation-shelf-affiliate-tools' ) : __( 'From the item’s own text', 'bignall-recommendation-shelf-affiliate-tools' ), $used );
 		return $result;
+	}
+
+	/**
+	 * Ask Claude for an answer in a set format, letting it read pages if it's given the tool.
+	 * Failures are logged; the caller logs success.
+	 *
+	 * @param int                        $item_id Item it's about, for the log.
+	 * @param string                     $system  System prompt.
+	 * @param string                     $prompt  What to do.
+	 * @param array<string, mixed>       $schema  JSON schema of the answer.
+	 * @param list<array<string, mixed>> $tools   Server tools.
+	 * @return array{data: array<string, mixed>, model: string, pages: int}|\WP_Error pages: how many it managed to read.
+	 */
+	public static function ask( int $item_id, string $system, string $prompt, array $schema, array $tools ): array|\WP_Error {
+		$model    = (string) Settings::get( 'model' );
+		$question = array(
+			'role'    => 'user',
+			'content' => $prompt,
+		);
+		$content  = array(); // Everything Claude has sent, over all turns.
+		$turns    = 0;
+
+		try {
+			do {
+				$messages = array( $question );
+				if ( $content ) {
+					// The server paused a long tool loop: send back what it sent and it carries on.
+					$messages[] = array(
+						'role'    => 'assistant',
+						'content' => self::resendable( $content ),
+					);
+				}
+				$args = array(
+					'model'         => $model,
+					'max_tokens'    => 16000,
+					'system'        => $system,
+					'messages'      => $messages,
+					'output_config' => array(
+						'effort' => (string) Settings::get( 'effort' ),
+						'format' => array(
+							'type'   => 'json_schema',
+							'schema' => $schema,
+						),
+					),
+				);
+				// Server-side fallbacks retry a declined request on another model. Haiku has none.
+				if ( 'claude-haiku-5-5' !== $model ) {
+					$args['fallbacks'] = 'default';
+				}
+				if ( $tools ) {
+					$args['tools'] = $tools;
+				}
+				$message = Api::messages( $args, array( 'server-side-fallback-2026-07-01' ), 2 );
+				$latest  = array_values( (array) ( $message['content'] ?? array() ) );
+				$content = array_merge( $content, $latest );
+				$stop    = (string) ( $message['stop_reason'] ?? '' );
+			} while ( 'pause_turn' === $stop && ++$turns <= self::MAX_CONTINUATIONS );
+		} catch ( ApiException $e ) {
+			return self::fail( $item_id, self::apiError( $e ) );
+		} catch ( \Throwable $e ) {
+			/* translators: %s: error message. */
+			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_error', sprintf( __( 'Writing failed: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $e->getMessage() ) ) );
+		}
+
+		if ( 'refusal' === $stop ) {
+			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_refusal', __( 'Claude declined to write about this item.', 'bignall-recommendation-shelf-affiliate-tools' ) ) );
+		}
+
+		$json = '';
+		foreach ( $latest as $block ) {
+			if ( is_array( $block ) && 'text' === ( $block['type'] ?? '' ) ) {
+				$json .= (string) ( $block['text'] ?? '' );
+			}
+		}
+		$used  = $model;
+		$pages = 0;
+		foreach ( $content as $block ) {
+			$type = is_array( $block ) ? (string) ( $block['type'] ?? '' ) : '';
+			if ( 'fallback' === $type ) {
+				$used = (string) ( $block['to']['model'] ?? $used );
+			} elseif ( 'web_fetch_tool_result' === $type && 'web_fetch_tool_result_error' !== ( $block['content']['type'] ?? '' ) ) {
+				++$pages;
+			}
+		}
+		$data = json_decode( $json, true );
+		if ( ! is_array( $data ) || array_diff( $schema['required'], array_keys( $data ) ) ) {
+			$why = 'max_tokens' === $stop ? __( 'The answer was cut off.', 'bignall-recommendation-shelf-affiliate-tools' ) : __( 'The answer wasn’t in the expected format.', 'bignall-recommendation-shelf-affiliate-tools' );
+			/* translators: %s: reason. */
+			return self::fail( $item_id, new \WP_Error( 'wtbp_ai_format', sprintf( __( 'Writing failed: %s', 'bignall-recommendation-shelf-affiliate-tools' ), $why ) ) );
+		}
+		return array(
+			'data'  => $data,
+			'model' => $used,
+			'pages' => $pages,
+		);
 	}
 
 	/**
@@ -239,12 +263,11 @@ final class Writer {
 			);
 		}
 		$terms = get_the_terms( $post, Items::TAXONOMY );
-		$plain = static fn ( string $html ): string => trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( strip_shortcodes( $html ) ), ENT_QUOTES, 'UTF-8' ) ) );
 		$s     = Social::get( $post->ID );
 		return array(
-			'title'       => $plain( $post->post_title ),
-			'description' => $plain( $post->post_excerpt ),
-			'notes'       => $plain( $post->post_content ),
+			'title'       => self::plain( $post->post_title ),
+			'description' => self::plain( $post->post_excerpt ),
+			'notes'       => self::plain( $post->post_content ),
 			'categories'  => is_array( $terms ) ? array_values( array_map( static fn ( \WP_Term $t ): string => $t->name, $terms ) ) : array(),
 			'stores'      => $stores,
 			'social'      => array(
@@ -252,6 +275,11 @@ final class Writer {
 				'long'  => $s['long'],
 			),
 		);
+	}
+
+	/** HTML as one line of text. */
+	public static function plain( string $html ): string {
+		return trim( (string) preg_replace( '/\s+/', ' ', html_entity_decode( wp_strip_all_tags( strip_shortcodes( $html ) ), ENT_QUOTES, 'UTF-8' ) ) );
 	}
 
 	private static function systemPrompt(): string {
@@ -387,7 +415,7 @@ final class Writer {
 	 * @param string $detail  What happened.
 	 * @param string $model   Model used.
 	 */
-	private static function log( int $item_id, bool $ok, string $detail, string $model ): void {
+	public static function log( int $item_id, bool $ok, string $detail, string $model ): void {
 		$log = get_option( self::LOG, array() );
 		$log = is_array( $log ) ? $log : array();
 		array_unshift(

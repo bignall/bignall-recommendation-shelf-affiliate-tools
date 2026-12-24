@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.9.3
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,7 @@ Free add-on for Recommendation Shelf: write items with AI, import WarriorPlus an
 Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, with every feature included. Needs [Recommendation Shelf](https://rbcreativesolutions.net/bignall-recommendation-shelf/) 0.16.1 or newer and [Bignall Offer Links](https://rbcreativesolutions.net/bignall-offer-links/) 0.7.0, both free. If it saves you time, you can support its development: https://rbcreativesolutions.net/support/?plugin=bignall-recommendation-shelf-affiliate-tools
 
 * **Write with AI**: a button in the item editor's Social posts tab (and a bulk action in the Items list) that writes the short description, full description and social posts with Claude. It starts from what the item already says and reads the store or sales page when that isn't enough, in its own words, without prices or ratings. It can suggest the product image from a non-Amazon sales page. A "Product page for AI" field covers links that go through a bot check (WarriorPlus). The button only fills the form; bulk writing works in the background and marks items "Needs review". Needs your own Anthropic API key (Recommendation Shelf → AI Writing, or the WTBP_ANTHROPIC_API_KEY constant).
+* **Write with AI for reviews**: a button in the item editor's Review tab that helps turn your own thoughts into a review. What you've written leads; the other reviews you've linked to are read only for background, and are never passed off as your experience. One click puts back what you had. Needs Recommendation Shelf 0.18.0.
 * **Import Offers** (Recommendation Shelf → Import Offers): tick your approved WarriorPlus offers, or paste JVZoo links, and get one Recommendation Shelf item per offer. Each item uses the offer's cloaked /go/ link, so clicks are counted and the buy button hides itself if you're paused or banned, or the offer ends. Importing the same offer again finds the item you already have. WarriorPlus and JVZoo are added to your link sources the first time they're needed.
 * **Cloak this link**: tick it under any pasted link in the item editor and saving makes a cloaked link for it (or reuses one you already have). Not offered for Amazon unless you switch it on under Recommendation Shelf → Affiliate Tools, because Amazon's rules require that people can tell a link goes to Amazon.
 * **Clicks**: each cloaked link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Bignall Offer Links' click log, using the item as the sub-ID, so a link shared by several items is counted per item.
@@ -47,7 +48,7 @@ Install Recommendation Shelf and Recommendation Shelf Affiliate Tools. They turn
 
 == External services ==
 
-Write with AI sends an item's title, short and full descriptions, categories and store links to Anthropic's API (https://api.anthropic.com) when you click "Write with AI" or use the bulk action. Claude may read those store pages with Anthropic's web fetch tool. Nothing is sent until you add an API key. Anthropic's terms: https://www.anthropic.com/legal/commercial-terms and privacy policy: https://www.anthropic.com/legal/privacy.
+Write with AI sends an item's title, short and full descriptions, categories and store links to Anthropic's API (https://api.anthropic.com) when you click "Write with AI" or use the bulk action. In the Review tab, the button sends the item's title and descriptions, what's in the review field, and your links to other reviews with their notes. Claude may read those store and review pages with Anthropic's web fetch tool. Nothing is sent until you add an API key. Anthropic's terms: https://www.anthropic.com/legal/commercial-terms and privacy policy: https://www.anthropic.com/legal/privacy.
 
 Before writing, your site follows each store link's redirects (HEAD requests to the store or network, such as warriorplus.com or jvzoo.com) to find the product page the link ends on. Nothing but the request itself is sent.
 
@@ -79,6 +80,10 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.10.0 =
+* Write with AI in the Review tab (needs Recommendation Shelf 0.18.0). Put your own thoughts in the review first: AI builds the review on them, and uses the other reviews you've linked to only as background. It reads up to five of them. It only fills the field, and one click puts back what you had.
+* Write with AI no longer says it read the store page when the page couldn't be opened.
 
 = 0.9.3 =
 * The item editor's Images box is now a tab, beside Links, Description, Review and Social posts. The tab shows how many images the item has, and a dot when there are unsaved changes to them.

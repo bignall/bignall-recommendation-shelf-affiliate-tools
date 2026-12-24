@@ -35,6 +35,7 @@ final class App {
 			Admin\ImageRolesSettings::init();
 			Admin\ImagesBox::init();
 			Admin\AiBox::init();
+			Admin\ReviewBox::init();
 			// The page's labels are translated, so build it at init, not at plugins_loaded.
 			add_action( 'init', static fn () => Admin\AiSettingsPage::init( $plugin ), 1 );
 		}

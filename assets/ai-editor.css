@@ -61,3 +61,12 @@
 	border: 1px solid #dcdcde;
 	background: #fff;
 }
+.wtb-ai-review {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #dcdcde;
+}
+.wtb-ai-review__title {
+	margin: 0 0 6px;
+	font-size: 14px;
+}

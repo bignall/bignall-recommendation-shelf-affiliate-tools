@@ -40,3 +40,9 @@ function remove_accents( string $text ): string { // phpcs:ignore
 function wp_strip_all_tags( string $text ): string { // phpcs:ignore
 	return trim( strip_tags( $text ) );
 }
+function wp_kses_post( string $html ): string { // phpcs:ignore
+	return $html;
+}
+function strip_shortcodes( string $text ): string { // phpcs:ignore
+	return $text;
+}
