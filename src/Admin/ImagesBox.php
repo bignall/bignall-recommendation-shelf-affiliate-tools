@@ -1,7 +1,7 @@
 <?php
 /**
  * The "Images" tab on the item editor: add any number of images from the Media Library, drag
- * them into order, and tick the roles each one has. The Primary choice sets the featured image.
+ * them into order, and tick the roles each one has. The Featured image choice is WordPress's own featured image.
  *
  * @package BignallRSAffiliateTools
  */
@@ -117,7 +117,7 @@ final class ImagesBox {
 			<?php
 			printf(
 				/* translators: %s: link to the Image roles settings */
-				esc_html__( 'Primary is the item’s featured image. Add or change roles in %s.', 'bignall-recommendation-shelf-affiliate-tools' ),
+				esc_html__( 'The featured image is the item’s main picture. You can also set it in the Featured image box. Add or change roles in %s.', 'bignall-recommendation-shelf-affiliate-tools' ),
 				'<a href="' . esc_url( SettingsPage::url() . '#image-roles' ) . '">' . esc_html__( 'Image roles settings', 'bignall-recommendation-shelf-affiliate-tools' ) . '</a>'
 			);
 			?>

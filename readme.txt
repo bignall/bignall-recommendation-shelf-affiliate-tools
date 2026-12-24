@@ -19,7 +19,7 @@ Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, 
 * **Cloak this link**: tick it under any pasted link in the item editor and saving makes a cloaked link for it (or reuses one you already have). Not offered for Amazon unless you switch it on under Recommendation Shelf → Affiliate Tools, because Amazon's rules require that people can tell a link goes to Amazon.
 * **Clicks**: each cloaked link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Bignall Offer Links' click log, using the item as the sub-ID, so a link shared by several items is counted per item.
 * **Weekly link check**: an email listing buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under Recommendation Shelf → Affiliate Tools.
-* **Image roles**: give an item any number of images in its Images tab, drag them into order, and tick what each one is for: Primary (the featured image), or roles you add under Recommendation Shelf → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
+* **Image roles**: give an item any number of images in its Images tab, drag them into order, and tick what each one is for: Featured image, or roles you add under Recommendation Shelf → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
 * **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate links (or your cloaked links), categories and image roles. It can also update an item you already have. Your site copies the images into its Media Library. Connects with an Application Password.
 
 Items and links made with Affiliate Tools are ordinary Recommendation Shelf items and Bignall Offer Links links, so they keep working if you remove it.
@@ -82,6 +82,7 @@ Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to
 
 = 0.9.3 =
 * The item editor's Images box is now a tab, beside Links, Description, Review and Social posts. The tab shows how many images the item has, and a dot when there are unsaved changes to them.
+* The Primary image role is now called Featured image, as WordPress calls it. Your images and the role's size setting stay as they are.
 
 = 0.9.2 =
 * "Longer notes" is now "Full description", as in Recommendation Shelf 0.17.4, in Write with AI and the browser extension (0.3.2).

@@ -1,9 +1,9 @@
 <?php
 /**
  * Image roles: an item can have any number of images, and each image can be given one or more
- * roles (Primary, Banner, Icon…). Roles are set up under Recommendation Shelf → Affiliate Tools and can
- * require an image size, exactly or at least. Primary always exists and is the item's featured
- * image; a role can hold several images (Primary holds one).
+ * roles (Featured image, Banner, Icon…). Roles are set up under Recommendation Shelf → Affiliate Tools and can
+ * require an image size, exactly or at least. Featured image (id "primary", its name before 0.9.3)
+ * always exists and is the item's featured image; a role can hold several images, this one holds one.
  *
  * Roles live in the option wtbp_image_roles. An item's images live in its meta _wtbp_images as
  * a list of { id, roles }, in the order they were arranged. Primary isn't stored there: it is
@@ -67,7 +67,7 @@ final class ImageRoles {
 	 */
 	public static function all(): array {
 		$roles = self::sanitize( get_option( self::OPTION, self::defaults() ) );
-		$roles[0]['name'] = __( 'Primary', 'bignall-recommendation-shelf-affiliate-tools' );
+		$roles[0]['name'] = __( 'Featured image', 'bignall-recommendation-shelf-affiliate-tools' );
 		return $roles;
 	}
 

@@ -22,7 +22,7 @@ The password is stored only in this browser. You can revoke it any time from you
 2. Click **Read this page**. It fills in the title, short description and the page's address as the store link, picks the store from the link, and lists the page's images. It reads the shop's product data, social sharing tags and large images on the page.
 3. Use **Pick** next to a field, then click text on the page to use it (select part of the text first to use just that). **Pick** on Full description adds to what's there. **Pick an image on the page** adds any image you click, from this page or another one. You can also paste an image address.
 4. For the link, paste your affiliate link, or choose **Use a cloaked link** and pick one of your Bignall Offer Links links. Click **Add link** to add another store's link; a link filled in when you save is added too.
-5. Tick categories (or type new ones), tick the images to use and their image roles. Roles an image doesn't fit can't be ticked. Primary becomes the featured image.
+5. Tick categories (or type new ones), tick the images to use and their image roles. Roles an image doesn't fit can't be ticked. The first image you use becomes the featured image unless you choose another.
 6. Click **Add as a draft** (or **Add and publish**, if Recommendation Shelf → Affiliate Tools → Imported items is set to publish). Your site copies the images into its Media Library.
 
 ## Update an item you already have

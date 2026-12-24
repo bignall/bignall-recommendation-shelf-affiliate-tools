@@ -33,7 +33,7 @@ final class ImageRolesSettings {
 		$roles = ImageRoles::all();
 		?>
 		<h2 id="image-roles"><?php esc_html_e( 'Image roles', 'bignall-recommendation-shelf-affiliate-tools' ); ?></h2>
-		<p class="description wtbp-roles__intro"><?php esc_html_e( 'An item can have any number of images. Give each one a role, such as Banner or Icon, in the Images box when you edit the item. One image can have several roles, and a role can have several images. Primary is the item’s featured image.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
+		<p class="description wtbp-roles__intro"><?php esc_html_e( 'An item can have any number of images. Give each one a role, such as Banner or Icon, in the Images tab when you edit the item. One image can have several roles, and a role can have several images. The featured image is the item’s main picture.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
 		<form method="post" action="options.php" class="wtbp-roles">
 			<?php settings_fields( ImageRoles::GROUP ); ?>
 			<table class="widefat striped wtbp-roles__table">
@@ -59,7 +59,7 @@ final class ImageRolesSettings {
 			<p>
 				<button type="button" class="button wtbp-roles__add"><?php esc_html_e( 'Add a role', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
 			</p>
-			<p class="description"><?php esc_html_e( 'Deleting a role takes it off every image that had it; the images stay with their items. Changing a size later leaves images that no longer fit marked in the Images box.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Deleting a role takes it off every image that had it; the images stay with their items. Changing a size later leaves images that no longer fit marked in the Images tab.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
 			<?php submit_button( __( 'Save image roles', 'bignall-recommendation-shelf-affiliate-tools' ) ); ?>
 		</form>
 		<?php
@@ -74,7 +74,7 @@ final class ImageRolesSettings {
 				<input type="hidden" name="<?php echo esc_attr( $field ); ?>[id]" value="<?php echo esc_attr( $role['id'] ); ?>" />
 				<?php if ( $primary ) : ?>
 					<strong><?php echo esc_html( $role['name'] ); ?></strong>
-					<span class="description"><?php esc_html_e( '(the featured image; always there)', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span>
+					<span class="description"><?php esc_html_e( '(always there)', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span>
 				<?php else : ?>
 					<label class="screen-reader-text"><?php esc_html_e( 'Role name', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 					<input type="text" class="regular-text" name="<?php echo esc_attr( $field ); ?>[name]" value="<?php echo esc_attr( $role['name'] ); ?>" placeholder="<?php esc_attr_e( 'e.g. Banner', 'bignall-recommendation-shelf-affiliate-tools' ); ?>" />
