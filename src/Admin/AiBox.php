@@ -67,7 +67,7 @@ final class AiBox {
 					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
 					<span class="wtb-ai__opts">
 						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Longer notes', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Full description', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 					</span>

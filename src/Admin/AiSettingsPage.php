@@ -38,7 +38,7 @@ final class AiSettingsPage {
 		$f->html(
 			'',
 			static function (): void {
-				echo '<p>' . esc_html__( 'On each item, “Write with AI” fills in the short description, longer notes and social posts. Claude starts from what the item already says and reads the store or sales page when that isn’t enough. It writes in its own words, without prices or ratings. The editor button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
+				echo '<p>' . esc_html__( 'On each item, “Write with AI” fills in the short description, full description and social posts. Claude starts from what the item already says and reads the store or sales page when that isn’t enough. It writes in its own words, without prices or ratings. The editor button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 				echo '<p class="description">' . wp_kses_post(
 					sprintf(
 						/* translators: %s: Anthropic link. */
