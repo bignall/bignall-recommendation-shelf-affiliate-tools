@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.9.2
+Stable tag: 0.9.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.9.3 =
+* The item editor's Images box is now a tab, beside Links, Description, Review and Social posts. The tab shows how many images the item has, and a dot when there are unsaved changes to them.
 
 = 0.9.2 =
 * "Longer notes" is now "Full description", as in Recommendation Shelf 0.17.4, in Write with AI and the browser extension (0.3.2).
