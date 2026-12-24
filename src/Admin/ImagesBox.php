@@ -1,6 +1,6 @@
 <?php
 /**
- * The "Images" box on the item editor: add any number of images from the Media Library, drag
+ * The "Images" tab on the item editor: add any number of images from the Media Library, drag
  * them into order, and tick the roles each one has. The Primary choice sets the featured image.
  *
  * @package BignallRSAffiliateTools
@@ -18,16 +18,36 @@ final class ImagesBox {
 
 	private const NONCE  = 'wtbp_images';
 	private const NOTICE = 'wtbp_image_errors_';
+	private const TAB    = 'wtb-item-images';
 
 	public static function init(): void {
+		add_filter( 'bignall_rs_item_tabs', array( self::class, 'addTab' ), 10, 2 );
 		add_action( 'add_meta_boxes_' . Items::POST_TYPE, array( self::class, 'addBox' ), 30 );
 		add_action( 'save_post_' . Items::POST_TYPE, array( self::class, 'save' ), 20, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_action( 'admin_notices', array( self::class, 'notices' ) );
 	}
 
+	/**
+	 * @param array<int, array<string, mixed>> $tabs Add-ons' tabs in the item editor.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function addTab( array $tabs, \WP_Post $post ): array {
+		$count  = count( ImageRoles::forItem( $post->ID ) );
+		$tabs[] = array(
+			'id'     => self::TAB,
+			'label'  => __( 'Images', 'bignall-recommendation-shelf-affiliate-tools' ),
+			'render' => array( self::class, 'render' ),
+			'badge'  => $count ? (string) $count : '',
+		);
+		return $tabs;
+	}
+
+	/** A meta box only in the block editor, which has no tabs. */
 	public static function addBox(): void {
-		add_meta_box( 'wtbp-images', __( 'Images', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'default' );
+		if ( use_block_editor_for_post_type( Items::POST_TYPE ) ) {
+			add_meta_box( 'wtbp-images', __( 'Images', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'render' ), Items::POST_TYPE, 'normal', 'default' );
+		}
 	}
 
 	public static function assets( string $hook ): void {
@@ -91,7 +111,7 @@ final class ImagesBox {
 		?>
 		<div class="wtbp-images" data-primary="<?php echo esc_attr( (string) (int) get_post_thumbnail_id( $post ) ); ?>">
 			<?php // Filled in by images-box.js. Without it nothing is sent, so saving changes nothing. ?>
-			<noscript><p><?php esc_html_e( 'The Images box needs JavaScript.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p></noscript>
+			<noscript><p><?php esc_html_e( 'The Images tab needs JavaScript.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p></noscript>
 		</div>
 		<p class="description">
 			<?php

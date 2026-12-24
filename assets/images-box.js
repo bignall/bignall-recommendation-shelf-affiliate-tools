@@ -1,4 +1,4 @@
-/* Where to Buy Affiliate Tools: the Images box on the item editor. */
+/* Where to Buy Affiliate Tools: the Images tab on the item editor. */
 ( function ( $ ) {
 	const data = window.wtbpImages;
 	const box = document.querySelector( '.wtbp-images' );
@@ -7,6 +7,8 @@
 	}
 	const text = data.text;
 	const primaryWas = String( box.dataset.primary || '0' );
+	const tabs = box.closest( '[data-wpf-tabs]' ); // Null in the block editor, where this is a meta box.
+	const badge = document.querySelector( '#wtb-item-images-tab .wpf-tabs__badge' );
 	let counter = 0;
 
 	function el( tag, attrs = {}, children = [] ) {
@@ -91,18 +93,35 @@
 	}
 
 	function refresh() {
-		empty.hidden = list.children.length > 0;
+		const count = list.children.length;
+		empty.hidden = count > 0;
+		if ( badge ) {
+			badge.textContent = count ? String( count ) : '';
+		}
+	}
+
+	function tellTabs( what ) {
+		if ( tabs ) {
+			tabs.dispatchEvent( new CustomEvent( 'wpf-tabs:' + what ) );
+		}
+	}
+
+	// Images were added, removed or moved: update the count and the unsaved-changes dot.
+	function changed() {
+		refresh();
+		tellTabs( 'check' );
 	}
 
 	data.images.forEach( ( image ) => list.appendChild( card( image ) ) );
 	refresh();
+	tellTabs( 'reset' ); // The fields just printed are the saved ones, not changes.
 
-	$( list ).sortable( { handle: '.wtbp-img__handle, .wtbp-img__thumb', items: '> .wtbp-img', placeholder: 'wtbp-img wtbp-img--placeholder', forcePlaceholderSize: true } );
+	$( list ).sortable( { handle: '.wtbp-img__handle, .wtbp-img__thumb', items: '> .wtbp-img', placeholder: 'wtbp-img wtbp-img--placeholder', forcePlaceholderSize: true, update: changed } );
 
 	list.addEventListener( 'click', ( event ) => {
 		if ( event.target.matches( '.wtbp-img__remove' ) ) {
 			event.target.closest( '.wtbp-img' ).remove();
-			refresh();
+			changed();
 		}
 	} );
 
@@ -121,7 +140,7 @@
 						card( { id: a.id, url: thumb.url, width: a.width, height: a.height, filename: a.filename, alt: a.alt, roles: [] } )
 					);
 				} );
-				refresh();
+				changed();
 			} );
 		}
 		frame.open();

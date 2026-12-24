@@ -1,4 +1,4 @@
-/* Where to Buy Affiliate Tools: Images box and Image roles settings. */
+/* Where to Buy Affiliate Tools: Images tab and Image roles settings. */
 .wtbp-images__list {
 	display: grid;
 	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
