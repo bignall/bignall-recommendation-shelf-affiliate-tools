@@ -1,5 +1,6 @@
 /* Import Offers: the paged list of offers. */
 .wtbp-import .wpf-tabs { margin-top: 16px; max-width: 1200px; }
+.wtbp-import .wtbp-tab-title { margin: 12px 0 10px; padding: 0; font-size: 16px; font-weight: 600; line-height: 1.4; } /* As in the item editor. */
 .wtbp-offers__bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0; min-height: 32px; }
 .wtbp-offers__bar[hidden], .wtbp-offers__pages[hidden], .wtbp-offers__chosen[hidden], .wtbp-offers__search[hidden] { display: none; }
 .wtbp-offers__count { color: #50575e; }

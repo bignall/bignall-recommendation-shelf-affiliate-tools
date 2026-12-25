@@ -160,8 +160,9 @@ final class ImportPage {
 	 * @param callable(): bool $fields Prints the tab's part; whether there's anything to submit.
 	 */
 	private static function form( string $tab, callable $fields ): void {
-		self::results( $tab );
 		?>
+		<h2 class="wtbp-tab-title"><?php echo esc_html( 'jvzoo' === $tab ? 'JVZoo' : 'WarriorPlus' ); ?></h2>
+		<?php self::results( $tab ); ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="wtbp_import" />
 			<input type="hidden" name="tab" value="<?php echo esc_attr( $tab ); ?>" />
