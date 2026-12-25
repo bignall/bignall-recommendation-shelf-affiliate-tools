@@ -1,0 +1,16 @@
+/* Import Offers: the paged list of offers. */
+.wtbp-import .wpf-tabs { margin-top: 16px; max-width: 1200px; }
+.wtbp-offers__bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 10px 0; min-height: 32px; }
+.wtbp-offers__bar[hidden], .wtbp-offers__pages[hidden], .wtbp-offers__chosen[hidden], .wtbp-offers__search[hidden] { display: none; }
+.wtbp-offers__count { color: #50575e; }
+.wtbp-offers__chosen { font-weight: 600; }
+.wtbp-offers__chosen .button-link { margin-left: 6px; font-weight: 400; }
+.wtbp-offers__pages { display: flex; gap: 4px; align-items: center; margin-left: auto; }
+.wtbp-offers__pages .button { min-width: 32px; padding: 0 8px; text-align: center; }
+.wtbp-offers__page { padding: 0 8px; white-space: nowrap; }
+.wtbp-offers__search { margin: 12px 0 0; }
+.wtbp-offers__search input { width: 100%; max-width: 360px; }
+.wtbp-offers thead td.wtbp-offers__all { width: 2.2em; padding: 10px 0 0 3px; vertical-align: middle; }
+.wtbp-offers thead td.wtbp-offers__all input { margin: 0 0 8px 8px; }
+.wtbp-offers tbody tr[hidden] { display: none; }
+.wtbp-offers__none { margin: 16px 0; }
