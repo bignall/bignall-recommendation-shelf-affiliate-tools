@@ -118,7 +118,7 @@ final class ImagesBox {
 			printf(
 				/* translators: %s: link to the Image roles settings */
 				esc_html__( 'The featured image is the item’s main picture. You can also set it in the Featured image box. Add or change roles in %s.', 'bignall-recommendation-shelf-affiliate-tools' ),
-				'<a href="' . esc_url( SettingsPage::url() . '#image-roles' ) . '">' . esc_html__( 'Image roles settings', 'bignall-recommendation-shelf-affiliate-tools' ) . '</a>'
+				'<a href="' . esc_url( SettingsPage::url( array(), SettingsPage::TAB_ROLES ) ) . '">' . esc_html__( 'Image roles settings', 'bignall-recommendation-shelf-affiliate-tools' ) . '</a>'
 			);
 			?>
 		</p>

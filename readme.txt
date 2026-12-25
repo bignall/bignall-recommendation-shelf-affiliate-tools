@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.11.1
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.12.0 =
+* The Affiliate Tools page has two tabs, Settings and Image roles, like the rest of Recommendation Shelf. Saving brings you back to the same tab.
+* The image roles table fits narrow screens.
 
 = 0.11.1 =
 * Import Offers lists your WarriorPlus offers 25 at a time, with a search by offer or vendor. Offers you tick stay ticked as you move between pages, and a count shows how many are selected. After creating items you come back to the same page of the list.

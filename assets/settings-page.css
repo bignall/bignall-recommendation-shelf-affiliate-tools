@@ -1,0 +1,13 @@
+/* Recommendation Shelf → Affiliate Tools: the tabs. */
+.wtbp-settings .wpf-tabs { margin-top: 16px; max-width: 1200px; }
+.wtbp-settings .wtbp-tab-title { margin: 12px 0 10px; padding: 0; font-size: 16px; font-weight: 600; line-height: 1.4; } /* As in the item editor. */
+.wtbp-settings .wtbp-roles__table .regular-text { width: 100%; max-width: 25em; }
+@media (max-width: 782px) {
+	/* Narrow screens: each role's name and size stack, so the table stays inside the tab. */
+	.wtbp-settings .wtbp-roles__table thead { display: none; }
+	.wtbp-settings .wtbp-roles__table .wtbp-roles__row { display: block; padding: 6px 0; }
+	.wtbp-settings .wtbp-roles__table td { display: block; padding: 6px 12px; }
+	.wtbp-settings .wtbp-roles__table td:empty { display: none; }
+	.wtbp-settings .wtbp-roles__table .regular-text { max-width: none; }
+	.wtbp-settings .wtbp-roles__size input { display: inline-block; width: 90px; }
+}

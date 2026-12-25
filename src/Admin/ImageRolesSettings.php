@@ -1,6 +1,6 @@
 <?php
 /**
- * The "Image roles" section of Recommendation Shelf → Affiliate Tools: a table of roles, each with a
+ * The "Image roles" tab of Recommendation Shelf → Affiliate Tools: a table of roles, each with a
  * name and an optional size (exactly, or at least). Its own form and option group, so saving
  * it can't wipe the other settings on the page.
  *
@@ -31,11 +31,11 @@ final class ImageRolesSettings {
 	public static function render(): void {
 		$name  = ImageRoles::OPTION;
 		$roles = ImageRoles::all();
+		SettingsPage::heading( __( 'Image roles', 'bignall-recommendation-shelf-affiliate-tools' ), SettingsPage::TAB_ROLES );
 		?>
-		<h2 id="image-roles"><?php esc_html_e( 'Image roles', 'bignall-recommendation-shelf-affiliate-tools' ); ?></h2>
 		<p class="description wtbp-roles__intro"><?php esc_html_e( 'An item can have any number of images. Give each one a role, such as Banner or Icon, in the Images tab when you edit the item. One image can have several roles, and a role can have several images. The featured image is the item’s main picture.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
 		<form method="post" action="options.php" class="wtbp-roles">
-			<?php settings_fields( ImageRoles::GROUP ); ?>
+			<?php SettingsPage::fields( ImageRoles::GROUP, SettingsPage::TAB_ROLES ); ?>
 			<table class="widefat striped wtbp-roles__table">
 				<thead>
 					<tr>
