@@ -27,9 +27,9 @@ async function wtbApi( path, { method = 'GET', body } = {}, settings ) {
 	if ( ! s.siteUrl || ! s.username || ! s.appPassword ) {
 		throw new Error( 'Connect the extension to your WordPress site in its Settings first.' );
 	}
-	const request = ( url ) => fetch( url, {
+	const send = ( url, credentials ) => fetch( url, {
 		method,
-		credentials: 'omit',
+		credentials,
 		headers: {
 			Authorization: 'Basic ' + btoa( unescape( encodeURIComponent( `${ s.username }:${ s.appPassword.replace( /\s+/g, '' ) }` ) ) ),
 			'Content-Type': 'application/json',
@@ -37,6 +37,14 @@ async function wtbApi( path, { method = 'GET', body } = {}, settings ) {
 		},
 		body: body ? JSON.stringify( body ) : undefined,
 	} );
+	// Some hosts (SiteGround) answer with a robot check instead of the site. Your browser gets a cookie
+	// once it has passed the check, so ask again with cookies. The request didn't reach WordPress the
+	// first time, so nothing is saved twice.
+	const challenged = ( r ) => r.headers.has( 'sg-captcha' ) || r.url.includes( '/.well-known/sgcaptcha/' );
+	const request = async ( url ) => {
+		const first = await send( url, 'omit' );
+		return challenged( first ) ? send( url, 'include' ) : first;
+	};
 	const [ route, query ] = path.split( '?' );
 	let res;
 	try {
@@ -47,6 +55,9 @@ async function wtbApi( path, { method = 'GET', body } = {}, settings ) {
 		}
 	} catch ( e ) {
 		throw new Error( `Couldn't reach ${ s.siteUrl }. Check the address, and that the extension was allowed to access it.` );
+	}
+	if ( challenged( res ) ) {
+		throw new Error( `Your web host is checking for robots before it lets the extension in. Open ${ s.siteUrl } in a browser tab, wait until your site shows, then try again.` );
 	}
 	let data = null;
 	try {
@@ -61,7 +72,7 @@ async function wtbApi( path, { method = 'GET', body } = {}, settings ) {
 		throw new Error( ( data && data.message ) || `The site answered with HTTP ${ res.status }.` );
 	}
 	if ( ! data ) {
-		throw new Error( 'The site didn\'t answer with JSON. Check the site address.' );
+		throw new Error( `${ s.siteUrl } answered with a web page instead of data. Check the site address. If it's right, a security plugin or your web host may be blocking the extension.` );
 	}
 	return data;
 }

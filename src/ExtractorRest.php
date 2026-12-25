@@ -24,6 +24,37 @@ final class ExtractorRest {
 
 	public static function init(): void {
 		add_action( 'rest_api_init', array( self::class, 'routes' ) );
+		// Before WordPress's own check of cookies without a nonce (100).
+		add_filter( 'rest_authentication_errors', array( self::class, 'preferPassword' ), 80 );
+	}
+
+	/**
+	 * Sign the extension in with its Application Password even when the browser's cookies came too.
+	 *
+	 * Some hosts (SiteGround) put a robot check in front of the site, and only a request with the
+	 * browser's cookies gets past it once the person has passed the check. If they're also logged in
+	 * to WordPress, core goes by the login cookie, ignores the password, and then refuses the request
+	 * for having no nonce. The password is proof enough, and another site can't send it.
+	 *
+	 * @param \WP_Error|true|null $result Result so far.
+	 * @return \WP_Error|true|null
+	 */
+	public static function preferPassword( $result ) {
+		$route = (string) ( $GLOBALS['wp']->query_vars['rest_route'] ?? '' );
+		if ( ! empty( $result ) || ! str_starts_with( $route, '/' . self::NS . '/extractor/' ) || ! isset( $_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW'] ) ) {
+			return $result;
+		}
+		if ( ! is_user_logged_in() || null !== rest_get_authenticated_app_password() ) {
+			return $result; // Not signed in by cookie: core has handled the password.
+		}
+		// phpcs:ignore WordPress.Security.ValidatedSanitizedInput -- credentials, checked as they are, like core does.
+		$user = wp_authenticate_application_password( null, wp_unslash( $_SERVER['PHP_AUTH_USER'] ), wp_unslash( $_SERVER['PHP_AUTH_PW'] ) );
+		if ( $user instanceof \WP_User ) {
+			wp_set_current_user( $user->ID );
+			return true;
+		}
+		wp_set_current_user( 0 );
+		return new \WP_Error( 'wtbp_extension_password', __( 'WordPress didn’t accept that user name and Application Password.', 'bignall-recommendation-shelf-affiliate-tools' ), array( 'status' => 401 ) );
 	}
 
 	/** Whether the user may make items. */

@@ -14,6 +14,8 @@ Take a product's title, description and images from any web page and add it to y
 2. Open the extension's **Settings** (right-click the icon → Options) and enter your site address, WordPress user name and the Application Password.
 3. Click **Save & test connection** and allow access to your site when Chrome asks.
 
+If your web host checks visitors for robots (SiteGround sometimes does), the extension may ask you to open your site in a tab first. It then uses the pass your browser was given. This needs Affiliate Tools 0.10.0 or newer if you're logged in to WordPress in the same browser.
+
 The password is stored only in this browser. You can revoke it any time from your WordPress profile.
 
 ## Use it

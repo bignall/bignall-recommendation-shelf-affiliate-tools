@@ -84,6 +84,7 @@ Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to
 = 0.10.0 =
 * Write with AI in the Review tab (needs Recommendation Shelf 0.18.0). Put your own thoughts in the review first: AI builds the review on them, and uses the other reviews you've linked to only as background. It reads up to five of them. It only fills the field, and one click puts back what you had.
 * Write with AI no longer says it read the store page when the page couldn't be opened.
+* Fixed: the browser extension (0.3.3) couldn't connect while SiteGround was checking visitors for robots, and wrongly said to check the site address. It now uses the pass your browser gets from that check, and tells you what to do if there isn't one yet.
 
 = 0.9.3 =
 * The item editor's Images box is now a tab, beside Links, Description, Review and Social posts. The tab shows how many images the item has, and a dot when there are unsaved changes to them.
