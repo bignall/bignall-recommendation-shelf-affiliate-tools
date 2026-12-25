@@ -54,8 +54,8 @@ final class DeadLinks {
 		foreach ( $ids as $item_id ) {
 			foreach ( Items::links( (int) $item_id ) as $store_id => $entry ) {
 				$store = $stores[ $store_id ] ?? null;
-				if ( null === $store || empty( $store['enabled'] ) ) {
-					continue; // Switched-off stores are hidden on purpose.
+				if ( null === $store || empty( $store['enabled'] ) || ! empty( $entry['hidden'] ) ) {
+					continue; // Switched-off stores and links hidden on the item are hidden on purpose.
 				}
 				$check = Items::check( $store, $entry, (int) $item_id );
 				if ( $check['ok'] ) {

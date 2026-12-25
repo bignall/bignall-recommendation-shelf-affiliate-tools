@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.10.0
+Stable tag: 0.10.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,10 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.10.1 =
+* Works with hiding a link on one item (Recommendation Shelf 0.19.0): the weekly broken-link email skips hidden links, and updating an item with the browser extension keeps them hidden.
+* Fixed: updating an item with the browser extension dropped the pasted link kept behind a cloaked one.
 
 = 0.10.0 =
 * Write with AI in the Review tab (needs Recommendation Shelf 0.18.0). Put your own thoughts in the review first: AI builds the review on them, and uses the other reviews you've linked to only as background. It reads up to five of them. It only fills the field, and one click puts back what you had.

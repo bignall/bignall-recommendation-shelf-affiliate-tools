@@ -330,6 +330,15 @@ final class Extractor {
 			update_post_meta( $item_id, self::META_SOURCE, $source );
 		}
 		if ( null !== $rows ) {
+			// Keep what the extension doesn't show: links hidden on the item, and the pasted link behind a cloaked one.
+			foreach ( $updating ? Items::links( $item_id ) : array() as $store_id => $old ) {
+				if ( isset( $links[ $store_id ] ) ) {
+					$links[ $store_id ]['hidden'] = ! empty( $old['hidden'] );
+					if ( '' === $links[ $store_id ]['url'] && $links[ $store_id ]['alc'] === $old['alc'] ) {
+						$links[ $store_id ]['url'] = $old['url'];
+					}
+				}
+			}
 			Items::saveLinks( $item_id, $links );
 		}
 		if ( ! $updating || array_key_exists( 'categories', $data ) || array_key_exists( 'new_categories', $data ) ) {
