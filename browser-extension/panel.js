@@ -7,11 +7,13 @@ let state = blank();
 function blank() {
 	return {
 		mode: 'new', // Or 'update'.
-		item: null, // When updating: { id, title, status, edit, view, notesRich }.
+		item: null, // When updating: { id, title, status, edit, view, notesRich, reviewRich }.
 		title: '',
 		description: '',
 		notes: '',
 		notesTouched: false, // Notes are only sent when changed, so an item's formatting is kept.
+		review: '',
+		reviewTouched: false, // The same for the review.
 		links: [], // Saved store links: { store, url, alc, alcTitle, cloaked }.
 		linkMode: 'url', // The link being added.
 		url: '',
@@ -153,6 +155,9 @@ function renderFields() {
 	$( 'description' ).value = state.description;
 	$( 'notes' ).value = state.notes;
 	$( 'notesRich' ).hidden = ! ( state.item && state.item.notesRich );
+	$( 'reviewBox' ).hidden = ! ready || ! setup.review; // Older sites have nowhere to save one.
+	$( 'review' ).value = state.review;
+	$( 'reviewRich' ).hidden = ! ( state.item && state.item.reviewRich );
 	$( 'url' ).value = state.url;
 	$( 'newCategories' ).value = state.newCategories;
 	document.querySelector( `input[name=linkMode][value=${ state.linkMode }]` ).checked = true;
@@ -488,10 +493,11 @@ async function loadItem( id ) {
 	state = {
 		...blank(),
 		mode: 'update',
-		item: { id: item.id, title: item.title, status: item.status, edit: item.edit, view: item.view, notesRich: item.notesRich },
+		item: { id: item.id, title: item.title, status: item.status, edit: item.edit, view: item.view, notesRich: item.notesRich, reviewRich: item.reviewRich },
 		title: item.title,
 		description: item.description,
 		notes: item.notes,
+		review: item.review || '',
 		links: item.links,
 		categories: item.categories,
 		images: item.images.map( ( i ) => ( { ...i, use: true } ) ),
@@ -525,6 +531,9 @@ async function send( event ) {
 	};
 	if ( ! updating || state.notesTouched ) {
 		body.notes = state.notes.trim();
+	}
+	if ( state.reviewTouched ) {
+		body.review = state.review.trim();
 	}
 	const copying = used.filter( ( i ) => ! i.id ).length;
 	$( 'send' ).disabled = true;
@@ -606,11 +615,14 @@ async function loadSetup() {
 		state = { ...blank(), ...wtbDraft };
 	}
 
-	for ( const id of [ 'title', 'description', 'notes', 'newCategories' ] ) {
+	for ( const id of [ 'title', 'description', 'notes', 'review', 'newCategories' ] ) {
 		$( id ).addEventListener( 'input', () => {
 			state[ id ] = $( id ).value;
 			if ( id === 'notes' ) {
 				state.notesTouched = true;
+			}
+			if ( id === 'review' ) {
+				state.reviewTouched = true;
 			}
 			save();
 		} );

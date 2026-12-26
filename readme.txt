@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.13.0
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Formerly Where to Buy Affiliate Tools (and before that Where to Buy Pro). Free, 
 * **Clicks**: each cloaked link in the item editor shows its clicks this week, in 30 days and in all, and the items list has a "Clicks (30 days)" column. Counts come from Bignall Offer Links' click log, using the item as the sub-ID, so a link shared by several items is counted per item.
 * **Weekly link check**: an email listing buttons that are hidden on published items, and why. Nothing is sent in weeks with no problems. Choose the address, or send it now, under Recommendation Shelf → Affiliate Tools.
 * **Image roles**: give an item any number of images in its Images tab, drag them into order, and tick what each one is for: Featured image, or roles you add under Recommendation Shelf → Affiliate Tools, such as Banner or Icon. A role can require a size, exactly or at least. One image can have several roles, and a role several images. Other tools can read them from the REST API (wtbp_images).
-* **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate links (or your cloaked links), categories and image roles. It can also update an item you already have. Your site copies the images into its Media Library. Connects with an Application Password.
+* **Browser extension**: add an item from any product page. It reads the title, description and images, lets you pick text and images by clicking them, and sends them with your affiliate links (or your cloaked links), categories and image roles. You can write your review there too. It can also update an item you already have. Your site copies the images into its Media Library. Connects with an Application Password.
 
 Items and links made with Affiliate Tools are ordinary Recommendation Shelf items and Bignall Offer Links links, so they keep working if you remove it.
 
@@ -80,6 +80,9 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.14.0 =
+* The browser extension (0.4.0) has a "Your review" box below the descriptions, for new items and for ones you already have.
 
 = 0.13.0 =
 * Write with AI is now above the item editor's tabs, with a Review option next to Short description, Full description and Social posts. The separate button in the Review tab is gone.

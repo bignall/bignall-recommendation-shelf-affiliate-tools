@@ -43,6 +43,12 @@ final class ExtractorTest extends TestCase {
 		$this->assertFalse( Extractor::isAmazonImage( 'https://notamazon.com/x.jpg' ) );
 	}
 
+	public function test_formatting_that_plain_text_would_lose(): void {
+		$this->assertFalse( Extractor::isRich( "<p>One.</p>\n\n<p>Two<br />three</p>" ) );
+		$this->assertTrue( Extractor::isRich( '<p>I <strong>love</strong> it.</p>' ) );
+		$this->assertTrue( Extractor::isRich( '<p>One.</p><img src="x.jpg" />' ) );
+	}
+
 	public function test_notes_as_plain_text(): void {
 		$this->assertSame( "One.\n\nTwo & three.", Extractor::plainText( "<p>One.</p>\n<p>Two &amp; three.</p>" ) );
 		$this->assertSame( "Great lamp. Review\nBright\nWarm", Extractor::plainText( '<p>Great lamp. <a href="#">Review</a></p><ul><li>Bright</li><li>Warm</li></ul>' ) );

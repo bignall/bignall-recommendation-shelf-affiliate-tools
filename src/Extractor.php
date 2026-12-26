@@ -13,6 +13,7 @@ namespace BignallRSAffiliateTools;
 
 use BignallOL\Links;
 use BignallRS\Items;
+use BignallRS\Reviews;
 use BignallRS\Stores;
 use BignallRSAffiliateTools\Ai\Apply;
 use WP_Error;
@@ -95,6 +96,7 @@ final class Extractor {
 			'status'      => self::status(),
 			'can_upload'  => current_user_can( 'upload_files' ),
 			'cloaker'     => Cloak::active(),
+			'review'      => self::hasReviews(),
 			'stores'      => $stores,
 			'categories'  => $categories,
 			'roles'       => $roles,
@@ -193,6 +195,7 @@ final class Extractor {
 	public static function load( int $item_id ): array {
 		$post    = get_post( $item_id );
 		$content = (string) $post->post_content;
+		$review  = self::hasReviews() ? Reviews::get( $item_id ) : '';
 		$links   = array();
 		foreach ( Items::links( $item_id ) as $store_id => $entry ) {
 			$store   = Stores::find( (string) $store_id );
@@ -227,14 +230,25 @@ final class Extractor {
 			'status'      => $post->post_status,
 			'description' => $post->post_excerpt,
 			'notes'       => self::plainText( $content ),
-			// Formatting beyond paragraphs (links, lists, headings) would be lost if the notes are edited here.
-			'notesRich'   => (bool) preg_match( '#<(?!/?(p|br)\b)[a-z]#i', $content ),
+			'notesRich'   => self::isRich( $content ),
+			'review'      => self::plainText( $review ),
+			'reviewRich'  => self::isRich( $review ),
 			'links'       => $links,
 			'categories'  => is_array( $terms ) ? array_map( 'intval', $terms ) : array(),
 			'images'      => $images,
 			'edit'        => (string) get_edit_post_link( $item_id, 'raw' ),
 			'view'        => (string) get_permalink( $item_id ),
 		);
+	}
+
+	/** Older versions of Recommendation Shelf have no review field. */
+	private static function hasReviews(): bool {
+		return method_exists( Reviews::class, 'save' );
+	}
+
+	/** Whether HTML has formatting beyond paragraphs (links, lists, headings), which editing it as plain text would lose. */
+	public static function isRich( string $html ): bool {
+		return (bool) preg_match( '#<(?!/?(p|br)\b)[a-z]#i', $html );
 	}
 
 	/** Item notes (HTML) as plain text, with paragraphs separated by blank lines. */
@@ -249,7 +263,7 @@ final class Extractor {
 	 * Make an item from what the extension sent.
 	 *
 	 * @param array<string, mixed> $data {
-	 *     title, description, notes, source_url,
+	 *     title, description, notes, review, source_url,
 	 *     links: list<{ store, url } or { store, alc }> (or one link: link { url } or { alc } plus store),
 	 *     categories: list<int>, new_categories: list<string>,
 	 *     images: list<{ url, alt, roles: list<string> }>, primary: index into images or -1
@@ -324,6 +338,10 @@ final class Extractor {
 			return $saved;
 		}
 		$item_id = (int) $saved;
+
+		if ( array_key_exists( 'review', $data ) && self::hasReviews() ) {
+			Reviews::save( $item_id, Apply::paragraphs( sanitize_textarea_field( (string) $data['review'] ) ) );
+		}
 
 		$source = esc_url_raw( (string) ( $data['source_url'] ?? '' ) );
 		if ( '' !== $source && ( ! $updating || '' === (string) get_post_meta( $item_id, self::META_SOURCE, true ) ) ) {

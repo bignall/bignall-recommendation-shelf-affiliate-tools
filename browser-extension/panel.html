@@ -48,6 +48,13 @@
 		<p id="notesRich" class="warn" hidden>This description has formatting (links, lists or headings). Changing it here saves plain paragraphs, so the formatting would be lost. Leave it as it is to keep it.</p>
 		<div class="row"><textarea id="notes" rows="4"></textarea><button type="button" class="pick" data-field="notes" title="Click text on the page to add it">Pick</button></div>
 
+		<div id="reviewBox" hidden>
+			<label for="review">Your review <span class="optional">(optional)</span></label>
+			<p id="reviewRich" class="warn" hidden>This review has formatting (links, lists, bold or headings). Changing it here saves plain paragraphs, so the formatting would be lost. Leave it as it is to keep it.</p>
+			<textarea id="review" rows="5" aria-describedby="reviewHint"></textarea>
+			<small id="reviewHint">What you think of it, even a few rough notes. Leave a blank line between paragraphs. It shows on the item's page once the item is published.</small>
+		</div>
+
 		<fieldset>
 			<legend>Store links</legend>
 			<ul id="links" class="links"></ul>
