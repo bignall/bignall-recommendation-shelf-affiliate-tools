@@ -1,8 +1,7 @@
 <?php
 /**
- * Write with AI in Recommendation Shelf's Social posts box (through its bignall_rs_social_box_top
- * and bignall_rs_social_box_saved hooks), and the "Write with AI" bulk action and progress
- * notice in the Items list.
+ * Write with AI in the item editor, above Recommendation Shelf's tabs because it fills in fields
+ * in several of them, and the "Write with AI" bulk action and progress notice in the Items list.
  *
  * @package BignallRSAffiliateTools
  */
@@ -12,6 +11,7 @@ declare(strict_types=1);
 namespace BignallRSAffiliateTools\Admin;
 
 use BignallRS\Items;
+use BignallRS\Reviews;
 use BignallRSAffiliateTools\Ai\Meta;
 use BignallRSAffiliateTools\Ai\Queue;
 use BignallRSAffiliateTools\Ai\Settings as AiSettings;
@@ -22,7 +22,9 @@ final class AiBox {
 	private const BULK = 'wtbp_ai_write';
 
 	public static function init(): void {
-		add_action( 'bignall_rs_social_box_top', array( self::class, 'render' ) );
+		// Recommendation Shelf prints its tabs on the same hook at 10.
+		add_action( 'edit_form_after_title', array( self::class, 'aboveTabs' ), 9 );
+		add_action( 'bignall_rs_social_box_top', array( self::class, 'inSocialBox' ) );
 		add_action( 'bignall_rs_social_box_saved', array( self::class, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
 		add_filter( 'bulk_actions-edit-' . Items::POST_TYPE, array( self::class, 'bulkActions' ) );
@@ -44,66 +46,125 @@ final class AiBox {
 				'item' => (int) get_the_ID(),
 				'ns'   => 'wtbp/v1',
 				'text' => array(
-					'working'   => __( 'Claude is reading and writing. This can take a minute or two…', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'done'      => __( 'Done. Read it through, change anything that isn’t right, then save.', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'readPage'  => __( 'Claude read the store page.', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'fromItem'  => __( 'Written from the item’s own text.', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'kept'      => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'failed'    => __( 'Writing failed:', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'imageDone' => __( 'Photo set.', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'saveFirst' => __( 'Save the item once (as a draft is fine) before writing with AI.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'working'      => __( 'Claude is reading the pages and writing. This can take a few minutes…', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'done'         => __( 'Done. Read it through, change anything that isn’t right, then save.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					/* translators: %s: list of fields, such as "Short description, Review". */
+					'filled'       => __( 'Filled in: %s.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'pagesRead'    => __( 'Pages read for the descriptions and posts:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'reviewsRead'  => __( 'Other reviews read for the review:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'kept'         => __( 'Fields that already had text were kept. Tick “Replace what’s there” to rewrite them.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'nothing'      => __( 'Tick what you’d like written first.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'review'       => __( 'Review', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'reviewCheck'  => __( 'Make the review yours: change anything that isn’t what you think.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'reviewEmpty'  => __( 'For a review, write a few of your own thoughts in the Review tab first, or add a link to another review there.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'noteWrite'    => __( 'Claude’s note:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'noteReview'   => __( 'Claude’s note on the review:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'failed'       => __( 'Writing failed:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'failedReview' => __( 'Writing the review failed:', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'putBack'      => __( 'What you had is back.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'imageDone'    => __( 'Photo set.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'saveFirst'    => __( 'Save the item once (as a draft is fine) before writing with AI.', 'bignall-recommendation-shelf-affiliate-tools' ),
 				),
 			)
 		);
 	}
 
-	public static function render( \WP_Post $post ): void {
-		$at     = (int) get_post_meta( $post->ID, Meta::AI_AT, true );
-		$source = (string) get_post_meta( $post->ID, Meta::AI_SOURCE, true );
-		?>
-		<div class="wtb-ai">
-			<?php if ( AiSettings::isConfigured() ) : ?>
-				<p class="wtb-ai__bar">
-					<button type="button" class="button button-secondary wtb-ai__write"><?php esc_html_e( 'Write with AI', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
-					<span class="wtb-ai__opts">
-						<label><input type="checkbox" class="wtb-ai__fill" value="description" checked /> <?php esc_html_e( 'Short description', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="notes" checked /> <?php esc_html_e( 'Full description', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__fill" value="social" checked /> <?php esc_html_e( 'Social posts', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
-						<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
-					</span>
-				</p>
-				<p class="wtb-ai__page">
-					<label for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
-					<input type="url" id="wtb-read-page" name="bignall_rs_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( (string) get_post_meta( $post->ID, Meta::READ_PAGE, true ) ); ?>" />
-					<span class="description"><?php esc_html_e( 'The product’s own sales page, for Claude to read. Only needed when the store link goes through a page Claude can’t get past (WarriorPlus does this). Save the item after changing it.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span>
-				</p>
-				<p class="wtb-ai__status" role="status" aria-live="polite"></p>
-				<div class="wtb-ai__image" hidden>
-					<img alt="" />
-					<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
-					<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span></p>
-				</div>
-				<?php if ( $at ) : ?>
-					<p class="description">
-					<?php
-					printf(
-						/* translators: 1: date, 2: where the text came from. */
-						esc_html__( 'Last written with AI on %1$s (%2$s).', 'bignall-recommendation-shelf-affiliate-tools' ),
-						esc_html( wp_date( (string) get_option( 'date_format' ), $at ) ),
-						'page' === $source ? esc_html__( 'read the store page', 'bignall-recommendation-shelf-affiliate-tools' ) : esc_html__( 'from the item’s own text', 'bignall-recommendation-shelf-affiliate-tools' )
-					);
-					?>
-					</p>
-				<?php endif; ?>
-			<?php else : ?>
+	/** Above the item editor's tabs. */
+	public static function aboveTabs( \WP_Post $post ): void {
+		if ( Items::POST_TYPE === $post->post_type && ! use_block_editor_for_post_type( Items::POST_TYPE ) ) {
+			self::render( $post );
+		}
+	}
+
+	/** In the block editor, if a site turns it on for items, there are no tabs: keep it with the social posts. */
+	public static function inSocialBox( \WP_Post $post ): void {
+		if ( use_block_editor_for_post_type( Items::POST_TYPE ) ) {
+			self::render( $post );
+		}
+	}
+
+	private static function render( \WP_Post $post ): void {
+		if ( ! AiSettings::isConfigured() ) {
+			?>
+			<div class="wtb-ai">
 				<p class="description">
 					<?php
 					printf(
 						/* translators: %s: link to the AI Writing settings. */
-						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to write these with AI.', 'bignall-recommendation-shelf-affiliate-tools' ) ),
+						wp_kses_post( __( 'Add an Anthropic API key under <a href="%s">AI Writing</a> to get help writing this item’s descriptions, review and social posts.', 'bignall-recommendation-shelf-affiliate-tools' ) ),
 						esc_url( AiSettingsPage::url() )
 					);
 					?>
+				</p>
+			</div>
+			<?php
+			return;
+		}
+		$at     = (int) get_post_meta( $post->ID, Meta::AI_AT, true );
+		$source = (string) get_post_meta( $post->ID, Meta::AI_SOURCE, true );
+		$page   = (string) get_post_meta( $post->ID, Meta::READ_PAGE, true );
+		$fields = array(
+			'description' => __( 'Short description', 'bignall-recommendation-shelf-affiliate-tools' ),
+			'notes'       => __( 'Full description', 'bignall-recommendation-shelf-affiliate-tools' ),
+			'social'      => __( 'Social posts', 'bignall-recommendation-shelf-affiliate-tools' ),
+		);
+		// Recommendation Shelf before 0.18.0 has no Other reviews field.
+		$review = method_exists( Reviews::class, 'parseLinks' );
+		?>
+		<div class="wtb-ai">
+			<div class="wtb-ai__bar">
+				<span class="wtb-ai__tip-wrap">
+					<button type="button" class="button button-primary wtb-ai__write" aria-describedby="wtb-ai-tip"><?php esc_html_e( 'Write with AI', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
+					<span class="wtb-ai__tip" id="wtb-ai-tip" role="tooltip"><?php esc_html_e( 'Claude reads the linked pages before it writes, so each use may cost several cents or more on your Anthropic account. A review is written separately and adds to that.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span>
+				</span>
+				<fieldset class="wtb-ai__opts">
+					<legend class="screen-reader-text"><?php esc_html_e( 'What to write', 'bignall-recommendation-shelf-affiliate-tools' ); ?></legend>
+					<?php foreach ( $fields as $value => $label ) : ?>
+						<label><input type="checkbox" class="wtb-ai__fill" value="<?php echo esc_attr( $value ); ?>" checked /> <?php echo esc_html( $label ); ?></label>
+					<?php endforeach; ?>
+					<?php if ( $review ) : ?>
+						<label><input type="checkbox" class="wtb-ai__fill" value="review" aria-describedby="wtb-ai-review-note" /> <?php esc_html_e( 'Review', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+					<?php endif; ?>
+				</fieldset>
+			</div>
+			<fieldset class="wtb-ai__opts wtb-ai__how">
+				<legend><?php esc_html_e( 'For descriptions and social posts:', 'bignall-recommendation-shelf-affiliate-tools' ); ?></legend>
+				<label><input type="checkbox" class="wtb-ai__source" checked /> <?php esc_html_e( 'Use what’s there as source', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+				<label><input type="checkbox" class="wtb-ai__replace" /> <?php esc_html_e( 'Replace what’s there', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+			</fieldset>
+			<?php if ( $review ) : ?>
+				<p class="description" id="wtb-ai-review-note"><?php esc_html_e( 'A review always builds on the thoughts in your review field and replaces them with the finished text. It reads only the links under “Other reviews”. This is just to help you out: put your own thoughts there first, even a few rough notes.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
+			<?php endif; ?>
+			<details class="wtb-ai__page">
+				<summary>
+					<?php
+					esc_html_e( 'Product page for AI (optional)', 'bignall-recommendation-shelf-affiliate-tools' );
+					if ( '' !== $page ) {
+						echo ' <span class="description">' . esc_html( (string) wp_parse_url( $page, PHP_URL_HOST ) ) . '</span>';
+					}
+					?>
+				</summary>
+				<label class="screen-reader-text" for="wtb-read-page"><?php esc_html_e( 'Product page for AI (optional)', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
+				<input type="url" id="wtb-read-page" name="bignall_rs_social[read_page]" class="large-text" placeholder="https://" value="<?php echo esc_attr( $page ); ?>" />
+				<span class="description"><?php esc_html_e( 'Claude reads the pages at this item’s saved links. Add the product’s own sales page here when a link goes through a page Claude can’t get past (WarriorPlus does this).', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span>
+			</details>
+			<p class="wtb-ai__status" role="status" aria-live="polite"></p>
+			<p class="wtb-ai__undo-row" hidden><button type="button" class="button-link wtb-ai__undo"><?php esc_html_e( 'Put back what I had', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button></p>
+			<div class="wtb-ai__image" hidden>
+				<img alt="" />
+				<p><button type="button" class="button wtb-ai__use-image"><?php esc_html_e( 'Use as the item’s photo', 'bignall-recommendation-shelf-affiliate-tools' ); ?></button>
+				<span class="description"><?php esc_html_e( 'Product image from the sales page. Only use images the seller lets affiliates use.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></span></p>
+			</div>
+			<?php if ( $at ) : ?>
+				<p class="description">
+				<?php
+				printf(
+					/* translators: 1: date, 2: where the text came from. */
+					esc_html__( 'Last written with AI on %1$s (%2$s).', 'bignall-recommendation-shelf-affiliate-tools' ),
+					esc_html( wp_date( (string) get_option( 'date_format' ), $at ) ),
+					'page' === $source ? esc_html__( 'read the linked pages', 'bignall-recommendation-shelf-affiliate-tools' ) : esc_html__( 'from the item’s own text', 'bignall-recommendation-shelf-affiliate-tools' )
+				);
+				?>
 				</p>
 			<?php endif; ?>
 		</div>

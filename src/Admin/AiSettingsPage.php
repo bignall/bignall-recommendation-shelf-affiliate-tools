@@ -31,19 +31,19 @@ final class AiSettingsPage {
 	public static function page(): Page {
 		return ( new Page( Settings::store(), self::SLUG, __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ) ) )
 			->parent( 'edit.php?post_type=' . Items::POST_TYPE, __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ) )
-			->tab( 'wtb-ai-main', __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'rows' ), __( 'Write descriptions and social posts with Claude', 'bignall-recommendation-shelf-affiliate-tools' ) );
+			->tab( 'wtb-ai-main', __( 'AI Writing', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'rows' ), __( 'Write descriptions, reviews and social posts with Claude', 'bignall-recommendation-shelf-affiliate-tools' ) );
 	}
 
 	public static function rows( Fields $f ): void {
 		$f->html(
 			'',
 			static function (): void {
-				echo '<p>' . esc_html__( 'On each item, “Write with AI” fills in the short description, full description and social posts. Claude starts from what the item already says and reads the store or sales page when that isn’t enough. It writes in its own words, without prices or ratings. The editor button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
-				echo '<p>' . esc_html__( 'The Review tab has its own “Write with AI”. It builds on the thoughts you’ve written there, and reads up to five of the other reviews you’ve linked to for background.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
+				echo '<p>' . esc_html__( 'On each item, “Write with AI” above the tabs fills in the short description, full description, social posts and review: tick the ones you want. For the descriptions and posts, Claude reads the pages at the item’s links (up to five) and, unless you untick it, uses what the fields already say. It writes in its own words, without prices or ratings. The button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes the descriptions and posts of several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
+				echo '<p>' . esc_html__( 'A review builds on the thoughts you’ve written in the Review tab, and reads only the other reviews you’ve linked to there (up to five).', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 				echo '<p class="description">' . wp_kses_post(
 					sprintf(
 						/* translators: %s: Anthropic link. */
-						__( 'This sends the item’s title, text and store links (and, for a review, your thoughts and your links to other reviews with their notes) to Anthropic’s API, and Claude may visit those pages. See <a href="%s">Anthropic’s privacy policy</a>. Each item usually costs a few cents; a review that reads several long pages costs more.', 'bignall-recommendation-shelf-affiliate-tools' ),
+						__( 'This sends the item’s title, text and store links (and, for a review, your thoughts and your links to other reviews with their notes) to Anthropic’s API, and Claude may visit those pages. See <a href="%s">Anthropic’s privacy policy</a>. Reading pages is most of the cost: each use may be several cents or more, and a review adds to that.', 'bignall-recommendation-shelf-affiliate-tools' ),
 						'https://www.anthropic.com/legal/privacy'
 					)
 				) . '</p>';
@@ -90,7 +90,7 @@ final class AiSettingsPage {
 			esc_html__( 'How much Claude thinks before writing. Medium suits most items.', 'bignall-recommendation-shelf-affiliate-tools' )
 		);
 		$f->textarea( 'voice', __( 'Voice', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'How the writing should sound, and anything Claude should always or never do.', 'bignall-recommendation-shelf-affiliate-tools' ), rows: 6 );
-		$f->checkbox( 'fetch_pages', __( 'Store pages', 'bignall-recommendation-shelf-affiliate-tools' ), __( 'Let Claude read the store or sales page when the item says too little', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'Amazon often blocks this; Claude then works from the item’s own text.', 'bignall-recommendation-shelf-affiliate-tools' ) );
+		$f->checkbox( 'fetch_pages', __( 'Store pages', 'bignall-recommendation-shelf-affiliate-tools' ), __( 'Let Claude read the pages at an item’s links before it writes', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'Amazon often blocks this; Claude then works from the item’s own text.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		$f->checkbox( 'auto_image', __( 'Product images', 'bignall-recommendation-shelf-affiliate-tools' ), __( 'Suggest the product image from the sales page for items without a photo', 'bignall-recommendation-shelf-affiliate-tools' ), esc_html__( 'Never from Amazon. Bulk writing sets it as the item’s photo; in the editor you choose.', 'bignall-recommendation-shelf-affiliate-tools' ) );
 		$f->html( __( 'Recent runs', 'bignall-recommendation-shelf-affiliate-tools' ), array( self::class, 'history' ) );
 	}

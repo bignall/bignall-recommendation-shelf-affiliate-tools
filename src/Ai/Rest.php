@@ -35,7 +35,30 @@ final class Rest {
 				'methods'             => 'POST',
 				'callback'            => array( self::class, 'write' ),
 				'permission_callback' => $can,
-				'args'                => array( 'item' => $item ),
+				'args'                => array(
+					'item'         => $item,
+					'parts'        => array(
+						'type'    => 'array',
+						'items'   => array(
+							'type' => 'string',
+							'enum' => Writer::PARTS,
+						),
+						'default' => Writer::PARTS,
+					),
+					// Whether to work from what the fields say, and what they say now, saved or not.
+					'source'       => array(
+						'type'    => 'boolean',
+						'default' => true,
+					),
+					'description'  => array( 'type' => 'string' ),
+					'notes'        => array( 'type' => 'string' ),
+					'social_short' => array( 'type' => 'string' ),
+					'social_long'  => array( 'type' => 'string' ),
+					'read_page'    => array(
+						'type'              => 'string',
+						'sanitize_callback' => static fn ( $v ): string => esc_url_raw( trim( (string) $v ), array( 'http', 'https' ) ),
+					),
+				),
 			)
 		);
 		// Recommendation Shelf before 0.18.0 has no Other reviews field.
@@ -83,7 +106,13 @@ final class Rest {
 	}
 
 	public static function write( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
-		$result = Writer::write( (int) $request['item'] );
+		$now = array();
+		foreach ( array( 'description', 'notes', 'social_short', 'social_long', 'read_page' ) as $field ) {
+			if ( null !== $request[ $field ] ) {
+				$now[ $field ] = (string) $request[ $field ];
+			}
+		}
+		$result = Writer::write( (int) $request['item'], (array) $request['parts'], (bool) $request['source'], $now );
 		if ( is_wp_error( $result ) ) {
 			$result->add_data( array( 'status' => 400 ) );
 			return $result;

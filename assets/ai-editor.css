@@ -1,4 +1,18 @@
-/* Where to Buy Affiliate Tools: Write with AI in the item editor. */
+/* Affiliate Tools: Write with AI, above the item editor's tabs. */
+#titlediv + .wtb-ai,
+#post-body-content > .wtb-ai {
+	margin: 16px 0 0;
+	padding: 14px 16px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+}
+.wtb-ai > :last-child {
+	margin-block-end: 0;
+}
+.wtb-ai > .description:only-child {
+	margin: 0;
+}
 .wtb-ai__bar {
 	display: flex;
 	flex-wrap: wrap;
@@ -8,7 +22,59 @@
 .wtb-ai__opts {
 	display: inline-flex;
 	flex-wrap: wrap;
-	gap: 0.25rem 1rem;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+.wtb-ai__how {
+	display: flex;
+	margin-block-start: 10px;
+}
+.wtb-ai__how legend {
+	float: left; /* A legend only joins the row when it floats. */
+	padding: 0;
+	color: #50575e;
+}
+#wtb-ai-review-note {
+	margin: 8px 0;
+}
+.wtb-ai__page {
+	margin: 8px 0;
+}
+.wtb-ai__page summary {
+	inline-size: fit-content;
+	cursor: pointer;
+}
+.wtb-ai__page input {
+	margin: 6px 0 4px;
+}
+.wtb-ai__undo-row {
+	margin: 0 0 8px;
+}
+.wtb-ai__tip-wrap {
+	position: relative;
+}
+.wtb-ai__tip {
+	position: absolute;
+	inset-block-start: 100%;
+	inset-inline-start: 0;
+	z-index: 100;
+	box-sizing: border-box;
+	inline-size: 280px;
+	max-inline-size: 75vw;
+	padding: 10px 12px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 13px;
+	line-height: 1.45;
+	visibility: hidden;
+}
+.wtb-ai__tip-wrap:hover .wtb-ai__tip,
+.wtb-ai__tip-wrap:has(:focus-visible) .wtb-ai__tip {
+	visibility: visible;
+}
+.wtb-ai__tip-wrap.is-dismissed .wtb-ai__tip {
+	visibility: hidden !important;
 }
 .wtb-ai__status:empty {
 	display: none;
@@ -18,6 +84,7 @@
 	padding: 0.5rem 0.75rem;
 	border-inline-start: 4px solid #72aee6;
 	background: #f0f6fc;
+	white-space: pre-line;
 }
 .wtb-ai__status--ok {
 	border-color: #00a32a;
@@ -60,13 +127,4 @@
 	object-fit: contain;
 	border: 1px solid #dcdcde;
 	background: #fff;
-}
-.wtb-ai-review {
-	margin-top: 20px;
-	padding-top: 16px;
-	border-top: 1px solid #dcdcde;
-}
-.wtb-ai-review__title {
-	margin: 0 0 6px;
-	font-size: 14px;
 }
