@@ -117,7 +117,7 @@ final class Rest {
 			$result->add_data( array( 'status' => 400 ) );
 			return $result;
 		}
-		$result['notes_html'] = Apply::paragraphs( $result['notes'] );
+		$result['notes_html'] = Apply::notesHtml( $result['notes'] );
 		return rest_ensure_response( $result );
 	}
 

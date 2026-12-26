@@ -338,7 +338,7 @@ final class Writer {
 			. "- No health, medical, income or results claims, and no promises about what the product will do for the reader.\n"
 			. "- If something is unclear, leave it out rather than guess.\n"
 			. "- A store page that shows a security check, captcha or \"are you a robot\" page just means it couldn't be read. It does not mean the link is wrong: never suggest changing or replacing the site owner's links.\n"
-			. "- Plain text only: no Markdown, no links, no URLs. A link to the item's page and an affiliate disclosure are added automatically, so don't include them or #ad.\n"
+			. "- Plain text only: no Markdown (except headings in the full description, as described below), no links, no URLs. A link to the item's page and an affiliate disclosure are added automatically, so don't include them or #ad.\n"
 			. "- If you can't find out enough to write honestly about the product, say so in the comment field and keep the other fields short and general.";
 	}
 
@@ -373,7 +373,7 @@ final class Writer {
 			$write[] = '"description" (1–2 sentences, under 200 characters)';
 		}
 		if ( in_array( 'notes', $parts, true ) ) {
-			$write[] = '"notes" (the full description: at least 3 or 4 full paragraphs separated by blank lines whenever there is enough to say, and more when the pages give you more; cover what it is, what’s included or how it works, who it suits and why, and anything worth knowing first; only shorter if you couldn’t find out enough; keep any personal detail from the existing notes)';
+			$write[] = '"notes" (the full description: at least 3 or 4 full paragraphs separated by blank lines whenever there is enough to say, and more when the pages give you more; cover what it is, what’s included or how it works, who it suits and why, and anything worth knowing first; only shorter if you couldn’t find out enough; keep any personal detail from the existing notes; when it’s four paragraphs or more, usually give it one to three headings, each on a line of its own starting with "## " with a blank line before and after, after at least one opening paragraph; make headings short and specific to this product, never general ones like "Overview", and leave them out when it’s short or reads better without)';
 		}
 		if ( in_array( 'social', $parts, true ) ) {
 			$write[] = sprintf( '"social_short" (under %1$d characters), "social_long" (1–3 short paragraphs, under %2$d characters), "hashtags" (3–5, without spaces)', Social::SHORT_MAX - 20, Social::LONG_MAX );

@@ -36,7 +36,7 @@ final class Apply {
 			$changed[]              = 'description';
 		}
 		if ( '' === trim( wp_strip_all_tags( $post->post_content ) ) && '' !== (string) $result['notes'] ) {
-			$update['post_content'] = self::paragraphs( (string) $result['notes'] );
+			$update['post_content'] = self::notesHtml( (string) $result['notes'] );
 			$changed[]              = 'notes';
 		}
 		if ( count( $update ) > 1 ) {
@@ -98,5 +98,26 @@ final class Apply {
 	public static function paragraphs( string $text ): string {
 		$parts = preg_split( "/\n\s*\n/", trim( $text ) ) ?: array();
 		return implode( "\n\n", array_map( static fn ( string $p ): string => '<p>' . esc_html( trim( $p ) ) . '</p>', array_filter( array_map( 'trim', $parts ) ) ) );
+	}
+
+	/**
+	 * A full description from Claude as HTML: paragraphs, and a heading for each line starting with "#".
+	 * They're the same level as the headings in a review, so the two match on the item's page.
+	 *
+	 * @param string $text Plain text.
+	 */
+	public static function notesHtml( string $text ): string {
+		$html = array();
+		// Headings stand alone, whether or not there were blank lines around them.
+		$text = (string) preg_replace( '/^[ \t]*(#{1,6}[ \t]+\S.*)$/m', "\n\n$1\n\n", str_replace( "\r", '', $text ) );
+		foreach ( preg_split( "/\n\s*\n/", trim( $text ) ) ?: array() as $part ) {
+			$part = trim( $part );
+			if ( preg_match( '/^#{1,6}[ \t]+(.+)$/', $part, $m ) ) {
+				$html[] = '<h3>' . esc_html( trim( $m[1], " \t#*" ) ) . '</h3>';
+			} elseif ( '' !== $part ) {
+				$html[] = self::paragraphs( $part );
+			}
+		}
+		return implode( "\n\n", $html );
 	}
 }

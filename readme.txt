@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.14.0
+Stable tag: 0.14.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,7 +81,8 @@ Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to
 
 == Changelog ==
 
-= 0.14.0 =
+= 0.14.1 =
+* Write with AI uses headings in most reviews and longer full descriptions, and a short list where it helps in a review.
 * The browser extension (0.4.0) has a "Your review" box below the descriptions, for new items and for ones you already have.
 
 = 0.13.0 =
