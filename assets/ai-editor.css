@@ -1,12 +1,4 @@
-/* Affiliate Tools: Write with AI, above the item editor's tabs. */
-#titlediv + .wtb-ai,
-#post-body-content > .wtb-ai {
-	margin: 16px 0 0;
-	padding: 14px 16px;
-	border: 1px solid #c3c4c7;
-	border-radius: 4px;
-	background: #fff;
-}
+/* Affiliate Tools: Write with AI, in its own tab in the item editor. */
 .wtb-ai > :last-child {
 	margin-block-end: 0;
 }

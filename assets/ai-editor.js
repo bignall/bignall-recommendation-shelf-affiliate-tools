@@ -1,4 +1,4 @@
-/* Affiliate Tools: "Write with AI" above the item editor's tabs. Nothing is saved here; you save the item. */
+/* Affiliate Tools: the item editor's "Write with AI" tab. Nothing is saved here; you save the item. */
 ( function () {
 	const cfg = window.wtbpAi || {};
 	const t = cfg.text || {};
@@ -19,6 +19,14 @@
 	function say( lines, kind ) {
 		status.textContent = [].concat( lines ).filter( Boolean ).join( '\n' );
 		status.className = 'wtb-ai__status' + ( kind ? ' wtb-ai__status--' + kind : '' );
+	}
+
+	// Have the tabs look again at which of them have changes, and mark those with a dot.
+	function checkTabs() {
+		const tabs = box.closest( '[data-wpf-tabs]' );
+		if ( tabs ) {
+			tabs.dispatchEvent( new CustomEvent( 'wpf-tabs:check' ) );
+		}
 	}
 
 	function hidden( name, value ) {
@@ -225,6 +233,7 @@
 			],
 			errors.length ? 'error' : 'ok'
 		);
+		checkTabs();
 		undoRow.hidden = ! before.length;
 		button.disabled = false;
 		box.classList.remove( 'wtb-ai--busy' );
@@ -234,6 +243,7 @@
 		before.forEach( ( [ target, value ] ) => target.set( value ) );
 		before = [];
 		hidden( 'bignall_rs_social[ai_at]', '' );
+		checkTabs();
 		undoRow.hidden = true;
 		say( t.putBack, 'ok' );
 		button.focus( { preventScroll: true } );

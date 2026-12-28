@@ -1,7 +1,7 @@
 <?php
 /**
- * Write with AI in the item editor, above Recommendation Shelf's tabs because it fills in fields
- * in several of them, and the "Write with AI" bulk action and progress notice in the Items list.
+ * Write with AI in a tab of its own in the item editor, and the "Write with AI" bulk action and
+ * progress notice in the Items list.
  *
  * @package BignallRSAffiliateTools
  */
@@ -20,10 +20,11 @@ use BignallRSAffiliateTools\App;
 final class AiBox {
 
 	private const BULK = 'wtbp_ai_write';
+	private const TAB  = 'wtb-item-ai';
 
 	public static function init(): void {
-		// Recommendation Shelf prints its tabs on the same hook at 10.
-		add_action( 'edit_form_after_title', array( self::class, 'aboveTabs' ), 9 );
+		// After the Images tab, which is added at 10.
+		add_filter( 'bignall_rs_item_tabs', array( self::class, 'addTab' ), 11 );
 		add_action( 'bignall_rs_social_box_top', array( self::class, 'inSocialBox' ) );
 		add_action( 'bignall_rs_social_box_saved', array( self::class, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'assets' ) );
@@ -47,7 +48,7 @@ final class AiBox {
 				'ns'   => 'wtbp/v1',
 				'text' => array(
 					'working'      => __( 'Claude is reading the pages and writing. This can take a few minutes…', 'bignall-recommendation-shelf-affiliate-tools' ),
-					'done'         => __( 'Done. Read it through, change anything that isn’t right, then save.', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'done'         => __( 'Done. The tabs with a dot have changes: read them through, change anything that isn’t right, then save.', 'bignall-recommendation-shelf-affiliate-tools' ),
 					/* translators: %s: list of fields, such as "Short description, Review". */
 					'filled'       => __( 'Filled in: %s.', 'bignall-recommendation-shelf-affiliate-tools' ),
 					'pagesRead'    => __( 'Pages read for the descriptions and posts:', 'bignall-recommendation-shelf-affiliate-tools' ),
@@ -69,11 +70,17 @@ final class AiBox {
 		);
 	}
 
-	/** Above the item editor's tabs. */
-	public static function aboveTabs( \WP_Post $post ): void {
-		if ( Items::POST_TYPE === $post->post_type && ! use_block_editor_for_post_type( Items::POST_TYPE ) ) {
-			self::render( $post );
-		}
+	/**
+	 * @param array<int, array<string, mixed>> $tabs Extra tabs in the item editor.
+	 * @return array<int, array<string, mixed>>
+	 */
+	public static function addTab( array $tabs ): array {
+		$tabs[] = array(
+			'id'     => self::TAB,
+			'label'  => __( 'Write with AI', 'bignall-recommendation-shelf-affiliate-tools' ),
+			'render' => array( self::class, 'render' ),
+		);
+		return $tabs;
 	}
 
 	/** In the block editor, if a site turns it on for items, there are no tabs: keep it with the social posts. */
@@ -83,7 +90,7 @@ final class AiBox {
 		}
 	}
 
-	private static function render( \WP_Post $post ): void {
+	public static function render( \WP_Post $post ): void {
 		if ( ! AiSettings::isConfigured() ) {
 			?>
 			<div class="wtb-ai">

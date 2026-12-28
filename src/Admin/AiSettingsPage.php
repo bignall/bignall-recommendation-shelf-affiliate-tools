@@ -38,7 +38,7 @@ final class AiSettingsPage {
 		$f->html(
 			'',
 			static function (): void {
-				echo '<p>' . esc_html__( 'On each item, “Write with AI” above the tabs fills in the short description, full description, social posts and review: tick the ones you want. For the descriptions and posts, Claude reads the pages at the item’s links (up to five) and, unless you untick it, uses what the fields already say. It writes in its own words, without prices or ratings. The button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes the descriptions and posts of several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
+				echo '<p>' . esc_html__( 'On each item, the “Write with AI” tab fills in the short description, full description, social posts and review: tick the ones you want. For the descriptions and posts, Claude reads the pages at the item’s links (up to five) and, unless you untick it, uses what the fields already say. It writes in its own words, without prices or ratings. The button only fills the form: nothing is kept until you save. “Write with AI” in the Items list’s bulk actions writes the descriptions and posts of several items in the background and marks them “Needs review”.', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 				echo '<p>' . esc_html__( 'A review builds on the thoughts you’ve written in the Review tab, and reads only the other reviews you’ve linked to there (up to five).', 'bignall-recommendation-shelf-affiliate-tools' ) . '</p>';
 				echo '<p class="description">' . wp_kses_post(
 					sprintf(
