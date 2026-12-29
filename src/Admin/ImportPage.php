@@ -305,7 +305,7 @@ final class ImportPage {
 	/** @return bool Whether there's anything to submit. */
 	private static function jvzoo(): bool {
 		?>
-		<p><?php esc_html_e( 'Paste your JVZoo affiliate links, one per line, as “Product name | link” or just the link (JVZoo product names are filled in for you). WarriorPlus links work here too.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
+		<p><?php esc_html_e( 'Paste your JVZoo affiliate links, one per line, as “Product name | link” or just the link. A JVZoo link without a name is called “JVZoo product” and its number until you rename it. WarriorPlus links work here too.', 'bignall-recommendation-shelf-affiliate-tools' ); ?></p>
 		<p><label class="screen-reader-text" for="wtbp-links"><?php esc_html_e( 'Affiliate links', 'bignall-recommendation-shelf-affiliate-tools' ); ?></label>
 		<textarea id="wtbp-links" name="links" rows="8" class="large-text code" placeholder="https://www.jvzoo.com/c/12345/67890"></textarea></p>
 		<?php

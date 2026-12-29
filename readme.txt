@@ -4,7 +4,7 @@ Tags: affiliate, warriorplus, jvzoo, ai writing, bignall-recommendation-shelf
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 0.15.0
+Stable tag: 0.15.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -80,6 +80,9 @@ Tidier code for the WordPress.org review. Nothing changes in how it works.
 Renamed from Where to Buy Pro. Install this, then deactivate and delete Where to Buy Pro. Settings are kept.
 
 == Changelog ==
+
+= 0.15.1 =
+* Import Offers: Bignall Offer Links 0.7.1 no longer looks up JVZoo product names, so add a name when you paste a JVZoo link. For a link you already have, the new item uses the link's name.
 
 = 0.15.0 =
 * Write with AI has its own tab in the item editor, next to Links, Description, Review, Social posts and Images. When it's done, the tabs it filled in are marked with a dot.

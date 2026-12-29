@@ -57,11 +57,18 @@ final class OfferImport {
 			return array( 'offer' => $offer, 'status' => 'exists', 'item_id' => $existing, 'error' => null );
 		}
 
+		// A JVZoo link pasted without a name arrives as "JVZoo product 123". If you already had the
+		// link, use the name it has instead.
+		$name = $offer->name;
+		if ( preg_match( '/^JVZoo product \d+$/', $name ) ) {
+			$name = (string) get_post_field( 'post_title', $link_id, 'raw' );
+		}
+
 		$item_id = wp_insert_post(
 			wp_slash(
 				array(
 					'post_type'   => Items::POST_TYPE,
-					'post_title'  => '' !== $offer->name ? $offer->name : __( 'Untitled offer', 'bignall-recommendation-shelf-affiliate-tools' ),
+					'post_title'  => '' !== $name ? $name : __( 'Untitled offer', 'bignall-recommendation-shelf-affiliate-tools' ),
 					'post_status' => $status,
 				)
 			),
